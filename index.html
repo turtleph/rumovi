@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rumovi: o CRM que não deixa cliente esperando</title>
+<meta name="description" content="O Rumovi mostra quem está esperando resposta e o que falta para fechar a venda. Clientes, conversas, agenda e ligações no mesmo lugar.">
+<link rel="canonical" href="https://rumovi.com/">
+<meta property="og:title" content="Rumovi"><meta property="og:description" content="Cliente nenhum fica para trás."><meta property="og:image" content="https://rumovi.com/marca/compartilhar.png"><meta property="og:type" content="website">
+<meta name="theme-color" content="#071A14">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#071A14;--mata:#0D2A20;--esmeralda:#2FA37A;--ouro:#E1B650;--ouro-fundo:#8A641C;--marfim:#FFF8EC;--texto:#12201A;--suave:#51635A}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 18px/1.55 "Albert Sans",system-ui,sans-serif;color:var(--texto);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:6px}
+.faixa{max-width:1180px;margin:0 auto;padding-inline:28px}
+h1,h2{font-weight:500;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6vw,5rem)}
+h2{font-size:clamp(2rem,3.9vw,3.1rem)}
+.botao{display:inline-block;background:var(--ouro);color:#1C1303;font-weight:600;text-decoration:none;padding:15px 26px;border-radius:10px}
+.botao:hover{background:#EDC566}
+.topo{background:var(--noite);color:var(--marfim);padding-bottom:clamp(64px,9vw,120px)}
+nav{display:flex;align-items:center;justify-content:space-between;padding-block:26px}
+nav img{height:38px;width:auto}
+nav a:last-child{text-decoration:none;font-weight:500;padding:8px 0;border-bottom:1px solid var(--ouro)}
+.abre{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;padding-top:clamp(40px,7vw,92px)}
+.abre p{font-size:1.2rem;color:#C9D8D0;max-width:33ch;margin:26px 0 34px}
+.fila{background:var(--mata);border-radius:16px;padding:24px;min-height:424px;display:flex;flex-direction:column}
+.fila h3{font-weight:500;font-size:1.15rem;display:flex;justify-content:space-between;margin-bottom:16px}
+.fila h3 span{color:var(--ouro)}
+.fila ul{list-style:none;padding:0}
+.fila li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:14px 0;border-top:1px solid #1E4234;transition:opacity .3s,transform .3s}
+.fila li.vai{opacity:0;transform:translateX(28px)}
+.fila small{grid-column:1;color:#9FB5AA;font-size:.95rem}
+.fila time{color:var(--ouro);font-size:.95rem;white-space:nowrap}
+.fila button{grid-column:2;grid-row:1/3;font:500 .95rem "Albert Sans",sans-serif;color:var(--marfim);background:#17664C;border:0;border-radius:8px;padding:10px 15px;cursor:pointer}
+.fila button:hover{background:#1E7D5E}
+.nada{margin:auto;text-align:center;font-size:1.35rem}
+.nada button{display:block;margin:14px auto 0;background:none;border:0;border-bottom:1px solid var(--ouro);color:var(--ouro);font:500 1rem "Albert Sans",sans-serif;cursor:pointer;padding:4px 0}
+.bloco{padding-block:clamp(72px,10vw,136px)}
+.bloco>.faixa>h2+p{font-size:1.2rem;color:var(--suave);max-width:56ch;margin-top:20px}
+.tela{margin-top:52px;border-radius:14px;overflow:hidden;border:1px solid #DCE4E0}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:44px 72px;margin-top:60px}
+dt{font-weight:600;font-size:1.25rem;margin-bottom:8px}
+dd{margin:0;color:var(--suave);max-width:46ch}
+.noite{background:#0A0C0B;color:var(--marfim)}
+.noite .faixa{display:grid;grid-template-columns:.72fr 1.28fr;gap:56px;align-items:center}
+.noite p{color:#B4BDB8;margin-top:20px}
+.noite .tela{margin:0;border-color:#26302B}
+.fim{background:var(--noite);color:var(--marfim)}
+.fim .faixa{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+.fim p{color:#C9D8D0;margin:20px 0 32px;max-width:48ch}
+.fim img{height:230px;width:auto}
+footer{background:var(--noite);color:#9FB5AA;font-size:.98rem}
+footer .faixa{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;padding-block:28px;border-top:1px solid #1E4234}
+@media(max-width:860px){.abre,.noite .faixa,.fim .faixa,dl{grid-template-columns:1fr}.abre{gap:48px}.fim img{height:120px;order:-1}nav img{height:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+ <div class="faixa">
+  <nav><a href="./" aria-label="Rumovi, início"><img src="marca/logo-escuro.svg" alt="Rumovi" width="1259" height="308"></a><a href="#contato">Falar com a gente</a></nav>
+  <div class="abre">
+   <div><h1>Cliente nenhum fica para trás.</h1>
+   <p>O Rumovi é um CRM que mostra quem está esperando sua resposta, e há quanto tempo.</p>
+   <a class="botao" href="#contato">Quero conhecer</a></div>
+   <div class="fila" aria-label="Exemplo da fila de espera">
+    <h3>Esperando resposta <span id="total" aria-live="polite">4</span></h3>
+    <ul id="lista"></ul>
+   </div>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="bloco"><div class="faixa">
+  <h2>A venda inteira numa tela só</h2>
+  <p>Você abre o dia sabendo quanto tem em negociação, quem precisa de retorno e em que ponto cada cliente parou.</p>
+  <div class="tela"><img src="telas/lista-light.webp" width="2160" height="1350" alt="Tela de clientes do Rumovi, com a previsão de vendas no alto e a lista de clientes com a etapa de cada um"></div>
+  <dl>
+   <div><dt>O cliente não se perde na troca de vendedor</dt><dd>O que foi conversado e combinado fica na ficha do cliente. Quem assume continua de onde o outro parou.</dd></div>
+   <div><dt>O retorno marcado aparece na hora</dt><dd>Você marca o dia e o horário na ficha. O Rumovi avisa quando chega a vez daquele cliente.</dd></div>
+   <div><dt>As etapas seguem o seu jeito de vender</dt><dd>Dê às etapas o nome que sua equipe já usa e arraste o cliente conforme a conversa avança.</dd></div>
+   <div><dt>O gestor vê sem precisar perguntar</dt><dd>Quem está parado, quem avançou e quanto falta para a meta do mês, por vendedor e da equipe.</dd></div>
+  </dl>
+ </div></section>
+ <section class="bloco noite"><div class="faixa">
+  <div><h2>Claro de dia,<br>escuro de noite</h2><p>O quadro mostra os clientes por etapa. O tema você troca com um clique, e cada pessoa da equipe usa o seu.</p></div>
+  <div class="tela"><img loading="lazy" src="telas/quadro-dark.webp" width="2160" height="960" alt="Quadro de clientes por etapa do Rumovi no tema escuro"></div>
+ </div></section>
+ <section class="bloco fim" id="contato"><div class="faixa">
+  <div><h2>Conte como sua equipe vende</h2><p>O Rumovi está sendo preparado para os primeiros clientes. Escreva dizendo o que sua empresa vende e quantas pessoas atendem, e a gente mostra o sistema para você.</p>
+  <a class="botao" href="mailto:suporte@rumovi.com?subject=Quero%20conhecer%20o%20Rumovi">Escrever para suporte@rumovi.com</a></div>
+  <img src="marca/simbolo-escuro.svg" alt="" width="302" height="308">
+ </div></section>
+</main>
+<footer><div class="faixa"><span>Rumovi. As telas usam clientes inventados.</span><a href="privacidade.html">Privacidade</a></div></footer>
+<script>
+// Fila de exemplo: quem espera ha mais tempo vem primeiro; responder tira da fila.
+const gente=[["Transportes Lima","Fechado, pode mandar o contrato","2 dias"],["Renata Azevedo","Conseguiu ver o valor?","5 h"],["Paulo Ribas","Ainda tem disponível?","1 h"],["Bianca Moura","Pode me ligar hoje?","12 min"]];
+const lista=document.getElementById("lista"),total=document.getElementById("total"),caixa=lista.parentNode;
+function monta(){caixa.querySelector(".nada")?.remove();lista.innerHTML="";for(const[n,m,t]of gente){const li=document.createElement("li");li.innerHTML=`<span>${n} <time>há ${t}</time></span><small>${m}</small><button type="button" aria-label="Responder ${n}">Responder</button>`;li.querySelector("button").onclick=()=>{li.classList.add("vai");setTimeout(()=>{const prox=li.nextElementSibling||li.previousElementSibling;li.remove();total.textContent=lista.children.length;if(prox)prox.querySelector("button").focus();else vazia()},300)};lista.append(li)}total.textContent=gente.length}
+function vazia(){const d=document.createElement("div");d.className="nada";d.innerHTML='Ninguém esperando.<button type="button">Ver de novo</button>';d.querySelector("button").onclick=monta;caixa.append(d);d.querySelector("button").focus()}
+monta();
+</script>
+</body>
+</html>
