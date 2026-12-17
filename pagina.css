@@ -251,6 +251,7 @@ summary::after{content:"";width:14px;height:14px;flex:none;align-self:center;bac
 .p2{background:linear-gradient(200deg,#FBF1D6,#fff 46%);box-shadow:0 0 0 1px #E2CB92,0 30px 50px -42px rgba(6,35,26,.6)}
 .plano .garante{display:flex;gap:10px;min-height:0;margin-top:auto;padding-top:22px;font-size:1rem;font-weight:600}.p1 .garante{color:#fff}
 .aparte{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 0}.aparte div{padding:4px 28px;border-left:3px solid #BFD6CB}.aparte dt{font-weight:650;font-size:1.1rem}.aparte dd{margin:5px 0 0;color:var(--cinza);line-height:1.42}
+.plano .conta2 b{color:var(--tinta);font-weight:650}.p1 .conta2 b{color:#fff}
 .rodape2{max-width:70ch;margin:32px auto 0;text-align:center;color:var(--cinza);font-size:1rem;text-wrap:balance}
 
 /* como comeca */
