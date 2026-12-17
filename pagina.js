@@ -61,6 +61,13 @@ const arruma=()=>{us.forEach((u,i)=>{u.classList.remove("visto");largo2.matches?
 const enche=(ol,itens,f)=>{const r=ol.getBoundingClientRect(),m=innerHeight*.56;ol.style.setProperty("--anda",Math.max(0,Math.min(1,(m-r.top)/r.height)).toFixed(3));let k=0;itens.forEach((l,i)=>{if(l.getBoundingClientRect().top<m)k=i});f(k,r.top<m)};
 aoRolar.push(()=>enche($("#passos"),li,k=>{if(k===atual)return;atual=k;li.forEach((l,i)=>l.classList.toggle("on",i===k));if(largo2.matches)us.forEach((u,i)=>u.classList.toggle("visto",i===k))}),
  ()=>enche($("#inicio"),$$("#inicio li"),(k,ja)=>$$("#inicio li").forEach((l,i)=>l.classList.toggle("on",ja&&i<=k))));
+/* ---- precos: total para o tamanho da equipe, no mensal ou no anual (10 mensalidades) ---- */
+{const faixa=$("#pessoas"),modo=$$(".modo2 button"),brl=(v,c=0)=>v.toLocaleString("pt-BR",{minimumFractionDigits:c,maximumFractionDigits:c});let anual=false;
+ const conta=()=>{const n=+faixa.value;$("#quantas").textContent=n;faixa.style.setProperty("--q",(n-1)/29*100+"%");$$(".plano").forEach(p=>{const d=p.dataset,extra=Math.max(0,n-d.n),mes=+d.m+extra*d.x,ano=mes*10,v=anual?ano/12:mes,b=$(".valor b",p),novo=anual?brl(v,2):brl(v);
+  if(b.textContent!==novo){b.textContent=novo;if(!calmo)b.animate([{translate:"0 10px",opacity:.2},{translate:"0 0",opacity:1}],{duration:220,easing:"ease-out"})}
+  $(".conta2",p).innerHTML=`${extra?`${d.n} pessoas incluídas e ${extra} a mais, por R$&nbsp;${d.x} cada`:`Até ${d.n} pessoas. Cada uma a mais, R$&nbsp;${d.x}`}<br>${anual?`R$&nbsp;${brl(ano)} por ano. Você economiza R$&nbsp;${brl(mes*2)}`:"Cancele quando quiser"}`})};
+ faixa.oninput=conta;modo.forEach((b,i)=>b.onclick=()=>{anual=i===1;modo.forEach((x,k)=>x.setAttribute("aria-pressed",k===i));conta()});conta();
+ $$("[data-plano]").forEach(a=>a.addEventListener("click",()=>{const f=$("#pedido"),n=+faixa.value;f.elements.plano.value=a.dataset.plano;f.elements.equipe.selectedIndex=n<2?0:n<6?1:n<16?2:n<41?3:4;f.oninput()}))}
 // os celulares so sao montados quando estao perto
 [["#ap1","video"],["#ap2","texto"]].forEach(([s,m])=>new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();demoCRM($(s),[],{calmo,cel:true}).liga(m)}},{rootMargin:"600px"}).observe($(s)));
 }
@@ -97,7 +104,7 @@ espera();}
 
 /* ---- demonstracao: monta o texto do e-mail; nada e enviado pela pagina ---- */
 if($("#pedido")){const f=$("#pedido"),PARA="suporte@rumovi.com",AS="Quero uma demonstração do Rumovi",v=n=>f.elements[n].value.trim();
- const texto=()=>`Olá! Quero ver o Rumovi funcionando.\n\nNome: ${v("nome")}\nO que vendemos: ${v("vende")}\nPessoas no atendimento: ${v("equipe")}\nComo atendemos hoje: ${v("hoje")}\nMelhor horário: ${v("hora")}${v("mais")?"\n\n"+v("mais"):""}`;
+ const texto=()=>`Olá! Quero ver o Rumovi funcionando.\n\nNome: ${v("nome")}\nO que vendemos: ${v("vende")}\nPessoas no atendimento: ${v("equipe")}\nPlano que interessa: ${v("plano")}\nComo atendemos hoje: ${v("hoje")}\nMelhor horário: ${v("hora")}${v("mais")?"\n\n"+v("mais"):""}`;
  const pinta=()=>{$("#texto").textContent=texto();$("#abrir").href=`mailto:${PARA}?subject=${encodeURIComponent(AS)}&body=${encodeURIComponent(texto().replace(/\n/g,"\r\n"))}`};
  f.oninput=pinta;f.onsubmit=e=>e.preventDefault();pinta();$("#abrir").onclick=e=>{if(!f.reportValidity())e.preventDefault()};
  $("#copiar").onclick=async()=>{if(!f.reportValidity())return;const t=`Para: ${PARA}\nAssunto: ${AS}\n\n${texto()}`;let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();ok=document.execCommand("copy");a.remove()}$("#copiou").textContent=ok?"Texto copiado.":"Não deu para copiar. Selecione o texto acima."}}
