@@ -99,7 +99,7 @@ nav div a{text-decoration:none;font-weight:500}
 nav div a:not(.botao):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 nav .botao{padding:11px 18px}
 
-/* abertura: uma pagina da lista telefonica, com a Renata circulada a caneta */
+/* abertura: uma pagina da lista telefonica, com a Camila circulada a caneta */
 .topo{position:relative;color:#fff;background:linear-gradient(var(--mata) calc(100% - 230px),#fff 0)}
 .topo .faixa{position:relative}
 .diz{position:relative;z-index:2;width:56%;padding-top:clamp(30px,5.6vh,60px)}

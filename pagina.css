@@ -157,7 +157,7 @@ h1{font-size:clamp(2.9rem,6.7vw,5.7rem);line-height:.98;letter-spacing:-.035em}
 .c-some{animation:some 5s infinite}.c-some+.c-some{animation-delay:.35s}.c-hora{transform-origin:150px 62px;animation:gira 9s linear infinite}.c-min{transform-origin:150px 62px;animation:gira 1.6s linear infinite}
 .c-onda rect{transform-origin:0 62px;animation:reta 5s infinite}.c-a{animation:alterna 3.6s infinite}.c-b{animation:alterna 3.6s -1.8s infinite}
 
-/* a semana da Renata: o texto corre e a cena fica parada */
+/* a semana da Camila: o texto corre e a cena fica parada */
 .semana{background:linear-gradient(#fff,#EDF4F0)}
 .trilha{display:grid;grid-template-columns:5fr 6fr;gap:clamp(36px,6vw,90px);position:relative}
 .passos{position:relative;padding-left:44px}
