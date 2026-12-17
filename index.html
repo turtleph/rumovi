@@ -4,266 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rumovi: o CRM para equipes que vendem ligando</title>
-<meta name="claude:search" content="Site de apresentação do Rumovi, um CRM para equipes que vendem por ligação. Mostra uma réplica clicável das telas do CRM: ficha do cliente, ligação pelo WhatsApp, chamada de vídeo com duas pessoas, telefone e página de mensagens, além do discador, do resumo da ligação e da visão do gestor. Também traz a história de uma venda dia a dia, a gravação com resumo, o aplicativo e a lista de funções de A a W. O desenho lembra uma lista telefônica.">
+<meta name="claude:search" content="Site do Rumovi, um CRM para equipes que vendem por ligação. Tem página inicial com réplica clicável das telas do CRM e páginas de Ligações, WhatsApp, Gestão, Funções, Dúvidas, Demonstração e Privacidade. O desenho lembra uma lista telefônica, em verde-esmeralda com detalhes dourados.">
 <meta name="description" content="O Rumovi é o CRM com WhatsApp, chamada de vídeo e telefone dentro da ficha do cliente. Ligue, converse e venda na mesma tela.">
 <link rel="canonical" href="https://rumovi.com/">
-<meta property="og:title" content="Rumovi"><meta property="og:description" content="Ligue, converse e venda na mesma tela."><meta property="og:image" content="https://rumovi.com/marca/compartilhar.png"><meta property="og:type" content="website">
+<meta property="og:title" content="Rumovi: o CRM para equipes que vendem ligando"><meta property="og:description" content="O Rumovi é o CRM com WhatsApp, chamada de vídeo e telefone dentro da ficha do cliente. Ligue, converse e venda na mesma tela."><meta property="og:url" content="https://rumovi.com/"><meta property="og:image" content="https://rumovi.com/marca/compartilhar.png"><meta property="og:type" content="website">
 <meta name="theme-color" content="#0B3B2C">
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>/* telas do CRM usadas fora da demonstracao */
-.qua{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;padding:18px 22px 0}
-.nums{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:12px}
-.nums>div{background:#fff;border:1px solid #EAEDF1;border-radius:12px;padding:11px 15px;font-size:12.5px;color:#64748B}
-.nums b{display:block;font-size:21px;line-height:27px;color:#101828;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.nums .br{height:6px;border-radius:6px;background:#EDF0F4;margin-top:6px;overflow:hidden}.nums .br i{display:block;height:100%;width:71%;border-radius:6px;background:linear-gradient(90deg,#C99A3B,#12694C);transition:width 1.2s cubic-bezier(.3,0,.1,1)}
-.trilho{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.coluna{background:#E9EDF3;border-radius:8px 8px 0 0;padding:10px;min-width:0}
-.coluna>b{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:3px 5px 11px}.coluna>b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}.coluna>b small{margin-left:auto;font-weight:500;font-size:12px;color:#64748B}
-.ca{background:#fff;border-radius:11px;padding:11px 12px;margin-bottom:9px;font-size:13px;line-height:1.45;box-shadow:0 1px 2px rgba(16,24,40,.08);position:relative}
-.ca b,.ca small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ca small{color:#64748B;font-size:12px}
-.ca span{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-weight:600}.ca span em{font-weight:500;font-size:11.5px;color:#64748B}
-.ca.dela{z-index:5;box-shadow:0 0 0 2px #B8903F,0 16px 30px -12px rgba(16,24,40,.4)}
-.ca.dela .q{display:flex;gap:9px;align-items:center}.ca.dela .q img{width:32px;height:32px;border-radius:50%}.ca.dela .q div{min-width:0}
-.ca.dela.ganhou{background:#E9F8EF;box-shadow:0 0 0 2px #15803D,0 16px 30px -12px rgba(16,24,40,.35)}
-.salta{position:absolute;z-index:30;right:20px;top:80px;animation:sobe2 .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes sobe2{from{opacity:0;translate:0 34px;scale:.96}}
-.avs{display:flex;gap:12px;align-items:center;padding:14px 18px 14px 14px;background:#fff;border-radius:14px;box-shadow:0 24px 60px -12px rgba(16,24,40,.4),0 0 0 1px rgba(16,24,40,.06);font-size:13.5px;line-height:1.45}
-.avs img{width:44px;height:44px;border-radius:10px}.avs b,.avs small{display:block}.avs small{color:#64748B;font-size:12.5px}.avs .ok2{width:44px;height:44px;border-radius:50%;background:#15803D;color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700}
-.papo{width:330px;background:#F3EEE4;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -12px rgba(16,24,40,.45),0 0 0 1px rgba(16,24,40,.08);font-size:13.5px;line-height:1.45}
-.papo .pt{display:flex;gap:10px;align-items:center;background:#fff;padding:11px 14px}.papo .pt img{width:34px;height:34px;border-radius:50%}.papo .pt small{display:block;color:#15803D;font-size:12px}
-.papo .ms{display:flex;flex-direction:column;gap:7px;padding:14px;min-height:168px;justify-content:flex-end}
-.papo .ms p{margin:0;max-width:82%;padding:8px 11px;border-radius:3px 12px 12px 12px;background:#fff;animation:sobe2 .4s both;animation-delay:var(--d)}.papo .ms p.eu3{align-self:flex-end;border-radius:12px 3px 12px 12px;background:#F6E7C4}
-.viva .lig{position:absolute;animation:sobe2 .5s cubic-bezier(.2,.8,.2,1) both;width:262px;height:400px;bottom:auto;top:136px}
-.voz{display:flex;align-items:center;gap:4px;height:54px}
-.voz i{width:4px;height:100%;border-radius:4px;background:currentColor;transform:scaleY(.08);transition:transform .3s}
-.fala .voz i{animation:voz var(--t) ease-in-out infinite alternate}
-@keyframes voz{from{transform:scaleY(.1)}to{transform:scaleY(var(--a))}}
-.ui b{font-weight:600}.ui small{font-size:12.5px;color:#64748B}
-.ui .cb{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #E9ECF0}.ui .cb b{flex:1;font-size:15.5px}
-.ui .corpo2{padding:16px 18px 18px}
-.et{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:500;background:#E6F1FE;color:#175CD3;white-space:nowrap}
-.et.o{background:#F5EEE1;color:#7A5A1E}.et.v{background:#E3F6EA;color:#067647}.et.q{background:#FFF1E0;color:#B54708}
-.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:#EFE3C8;color:#7A5A1E;font-weight:600;font-size:13px;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
-.bt{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 15px;border-radius:10px;background:#8F6A24;color:#fff;font-weight:600;font-size:13px;white-space:nowrap}.bt.c{background:#fff;color:#101828;box-shadow:inset 0 0 0 1px #DDE2E8;font-weight:500}
-.an{display:flex;gap:12px;align-items:center;background:#F3F7F5;border-radius:12px;padding:12px;margin-bottom:14px}
-.an img{width:64px;height:64px;border-radius:9px;object-fit:cover}
-.li2{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEF0F3}.li2>span:nth-child(2){flex:1;min-width:0}.li2 small{display:block}
-.li2.novo2{margin:0 -18px;padding-inline:18px;background:#FBF6EA;border-top:0}
-.rt li{display:flex;gap:11px;padding:10px 0;border-top:1px solid #EEF0F3}.rt li i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:#E3F6EA;color:#067647}.rt li i.n{background:#FBF1DB;color:#8A6A2E}.rt small{display:block}
-.sug{background:linear-gradient(#FBF7EE,#fff);border:1px solid #E3CFA2;border-radius:12px;padding:13px 15px;margin-bottom:8px}.sug small{color:#8A6A2E;font-weight:600}.sug b{display:block;margin-top:3px;font-size:15px}
-.kan{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;background:#F4F5F7}
-.kan>div{background:#E9EDF3;border-radius:12px;padding:10px;min-height:252px}.kan>div>b{display:flex;justify-content:space-between;font-size:13px;padding:2px 4px 10px}.kan>div>b small{font-weight:500}
-.kc{background:#fff;border-radius:10px;padding:11px 12px;margin-bottom:8px;box-shadow:0 1px 2px rgba(16,24,40,.08);font-size:13px}.kc b{display:block}.kc em{font-style:normal;font-weight:600;font-size:13px}
-.kc.anda{position:relative;z-index:2;box-shadow:0 14px 28px -10px rgba(16,24,40,.4);transition:translate 1s .9s cubic-bezier(.5,0,.2,1),rotate .5s .7s}
-.visto .kc.anda{translate:calc(100% + 32px) 0;rotate:0deg}
-.kan .vaga{height:82px;border-radius:10px;border:1.5px dashed #B9C3D0;margin-bottom:8px}
-.dia{display:grid;grid-template-columns:52px 1fr;gap:8px 12px;font-size:13px}.dia time{color:#64748B;padding-top:9px}.dia span{border-radius:9px;background:#F3F5F8;padding:9px 12px}.dia .ag{background:#FBF1DB;box-shadow:inset 3px 0 #B8903F}
-.lemb{display:flex;gap:12px;align-items:center;padding:14px 18px;background:#0A2219;color:#fff}.lemb span{flex:1}.lemb small{color:#B9CDC4;display:block}.lemb .bt{background:var(--ouro);color:#0A2219}
-.meta b.gr{font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.meta .br{height:12px;border-radius:9px;background:#EDF0F4;margin:14px 0 8px;overflow:hidden}.meta .br i{display:block;height:100%;width:71%;border-radius:9px;background:linear-gradient(90deg,#C99A3B,#12694C);transition:width 1.4s .5s cubic-bezier(.3,0,.1,1)}.visto .meta .br i{width:90%}
-.meta .du{display:flex;justify-content:space-between}
-.sts{display:flex;gap:26px;padding:12px 18px;border-bottom:1px solid #E9ECF0}.sts b{display:block;font-size:21px;line-height:26px}.sts small{display:flex;align-items:center;gap:6px}.sts small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
-.time li{display:flex;align-items:center;gap:11px;padding:10px 18px;border-top:1px solid #EEF0F3}.time li:first-child{border:0}
-.time li>b{flex:1;white-space:nowrap}.time .pil2{display:flex;justify-content:space-between;gap:8px;width:152px;height:28px;align-items:center;padding:0 11px;border-radius:8px;background:var(--f);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.time .lg{width:52px;text-align:right;font-variant-numeric:tabular-nums}.time .lg small{display:block;font-size:11px;line-height:13px}
-.time button,.time .vz{width:72px;flex:none}.time button{height:34px;border-radius:9px;border:0;box-shadow:inset 0 0 0 1px #C9A45A;background:#fff;color:#7A5716;font-weight:600;font-size:13px}.time button:hover{background:#FBF1DB}.time button[aria-pressed=true]{background:#DC2626;box-shadow:none;color:#fff}
-.escuta{border-top:1px solid #E9ECF0;background:#FBFAF7;padding:14px 18px;min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.escuta .ln{display:flex;align-items:center;justify-content:space-between;gap:14px}.escuta .voz{height:26px;color:#B8903F;flex:1;overflow:hidden}.escuta .voz i{width:3px;flex:none}
-.mds{display:flex;padding:3px;border-radius:11px;background:#EEF0F3}.mds button{border:0;background:none;border-radius:9px;height:32px;padding:0 12px;font-size:13px;font-weight:500}.mds button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.16)}
-.fila li{display:flex;align-items:center;gap:13px;padding:14px 18px;border-top:1px solid #EEF0F3;transition:opacity .25s,translate .25s}
-.fila li>span:nth-child(2){flex:1;min-width:0}.fila small{display:block}
-.fila li.vai{opacity:0;translate:40px 0}
-.fila time{color:#B54708;font-weight:500;font-size:12.5px;margin-left:8px;white-space:nowrap}
-.fila button{background:#8F6A24;color:#fff;border:0;border-radius:10px;font-weight:600;font-size:13px;height:36px;padding:0 15px}
-.fila button:hover{background:#7A5716}
-.vazio{padding:56px 24px;text-align:center;font-size:17px}
-.vazio button{display:block;margin:14px auto 0;font-size:14px;padding:11px 20px;border:0}
-.ap{width:278px;height:590px;flex:none;border-radius:44px;background:#0B1512;padding:9px;box-shadow:0 40px 80px -30px rgba(6,43,31,.6),inset 0 0 0 1.5px #3A4A43}
-.ap+.ap{margin:58px 0 0 -26px}
-.ap>div{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff}
-.ap .mini{width:390px;height:858px;zoom:.6667}.ap .mini .tela{height:100%!important}
-.ap .hr{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;padding:9px 22px;font:600 12px/1 Inter,sans-serif;color:var(--h,#101828);pointer-events:none}
-.ap .hr::after{content:"";width:20px;height:10px;border-radius:3px;box-shadow:inset 0 0 0 1.5px currentColor,inset 14px 0 0 -2px currentColor;opacity:.85}
-.ap .hr::before{content:"";position:absolute;left:50%;top:8px;width:64px;height:17px;border-radius:9px;background:#000;translate:-50% 0}
-.ap .vd-t{padding-top:52px}.ap .wz-raiz{padding-top:42px}.ap .wz-conversa{border-radius:0}
-:root{--tinta:#0A2219;--esm:#0E5A41;--mata:#0B3B2C;--ouro:#E8BC55;--claro:#EEF3F0;--cinza:#4D5B54;--linha:#CBD3CE;--folha:#12805A}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font:400 18px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:96%;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
-img,svg{display:block}a{color:inherit}ul,ol{list-style:none;padding:0}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--folha);outline-offset:3px}
-.faixa{width:min(1200px,100% - clamp(48px,14vw,220px));margin-inline:auto}
-h1,h2,h3{font-weight:600;font-stretch:72%;line-height:.94;letter-spacing:-.012em;text-wrap:balance}
-h2{font-size:clamp(2.9rem,5.6vw,5.2rem)}
-.txt{font-size:1.2rem;line-height:1.48;max-width:38ch}
-.botao{display:inline-block;background:var(--tinta);color:#fff;font-weight:600;text-decoration:none;padding:16px 24px;border:0;border-radius:5px;transition:background .18s}
-.botao:hover{background:var(--esm)}
-section,.topo{isolation:isolate}
-section{padding-block:clamp(84px,10vw,150px)}
-
-/* topo */
-.barra-topo{position:sticky;top:0;z-index:20;background:var(--mata);color:#fff}
-.barra-topo .botao,.topo .botao,.convite .botao{background:var(--ouro);color:var(--tinta)}.barra-topo .botao:hover,.topo .botao:hover,.convite .botao:hover{background:#F4D07A}
-.barra-topo :focus-visible,.topo :focus-visible,.grava :focus-visible,.convite :focus-visible{outline-color:#fff}
-nav{display:flex;align-items:center;justify-content:space-between;padding-block:13px}
-nav img{height:38px;width:auto}
-nav div{display:flex;gap:30px;align-items:center}
-nav div a{text-decoration:none;font-weight:500}
-nav div a:not(.botao):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-nav .botao{padding:11px 18px}
-
-/* abertura: uma pagina da lista telefonica, com a Renata circulada a caneta */
-.topo{position:relative;color:#fff;background:linear-gradient(var(--mata) calc(100% - 230px),#fff 0)}
-.topo .faixa{position:relative}
-.diz{position:relative;z-index:2;width:56%;padding-top:clamp(30px,5.6vh,60px)}
-h1{font-size:clamp(3.5rem,7.3vw,7rem);line-height:.87;letter-spacing:-.022em;margin-left:-.035em}
-.diz p{font-size:1.28rem;line-height:1.42;max-width:34ch;margin:24px 0 26px;color:#CFE0D7}
-.acoes{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
-.acoes a+a{font-weight:600;text-decoration-thickness:2px;text-underline-offset:6px}
-.nomes{position:absolute;z-index:1;top:0;left:60%;right:calc((100vw - 100%)/-2);height:var(--alto,500px);overflow:hidden;columns:228px;column-gap:26px;column-fill:auto;padding:18px 28px 0 24px;border-left:1px solid #2C6350;font-size:13.5px;line-height:21px;font-stretch:80%;color:#93B8A7}
-.nomes b{display:block;font:600 1.9rem/42px Archivo;font-stretch:72%;color:#fff;break-after:avoid}
-.nomes span{display:flex;gap:5px;white-space:nowrap;break-inside:avoid}
-.nomes span::after{content:attr(data-t);font-variant-numeric:tabular-nums}
-.nomes i{flex:1;min-width:8px;border-bottom:1.5px dotted #467A66;translate:0 -6px}
-.nomes .ela{position:relative;margin-block:7px;color:#fff;font-weight:700}
-.nomes .ela svg{position:absolute;left:-13px;top:-11px;width:calc(100% + 26px);height:43px;overflow:visible;fill:none;stroke:var(--ouro);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;animation:caneta 1s .7s cubic-bezier(.5,0,.3,1) both}
-@keyframes caneta{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.palco{position:relative;z-index:3;margin-top:clamp(40px,6.4vh,62px)}
-
-/* divisorias, como as da agenda: servem para trocar de etapa e de canal */
-.etapas,.modos.modos{display:flex;gap:3px;padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none;width:auto}
-.etapas button,.modos.modos button{position:relative;overflow:hidden;border:0;border-radius:7px 7px 0 0;padding:11px 22px 10px;font:600 1.02rem/1.35 Archivo;font-stretch:90%;background:#1C5441;color:#D8E7DF;box-shadow:none;transition:background .18s}
-.etapas button:hover{background:#28664F}
-.etapas button[aria-pressed=true]{background:#fff;color:var(--tinta)}
-.etapas button::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--ouro);transform:scaleX(0);transform-origin:0 0}
-.etapas button.corre::after{animation:corre 4.6s linear both}
-@keyframes corre{to{transform:none}}
-.modos.modos button{background:#E4E9E6;color:var(--tinta)}.modos.modos button:hover{background:#D3DCD7}
-.modos.modos button[aria-pressed=true]{background:var(--mata);color:#fff}
-.viva,.janela.janela{position:relative;overflow:hidden;background:#F4F5F7;border:0;border-radius:0 8px 8px 8px;box-shadow:0 0 0 1px #B9C6BF;margin:0}
-.janela.janela{box-shadow:0 0 0 2px var(--mata)}
-.viva .tela{height:640px}.viva .barra{font-size:16px}
-
-/* demonstracao */
-.abre2{display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:end;margin-bottom:52px}
-
-/* a venda, dia a dia */
-.historia{background:var(--claro)}
-.dias{margin-top:clamp(48px,6vw,84px)}
-.dia1{display:grid;grid-template-columns:minmax(150px,2.3fr) 9fr;gap:40px;border-top:3px solid var(--tinta)}
-.dia1>h3{position:sticky;top:92px;align-self:start;font-size:clamp(1.9rem,2.7vw,2.6rem);padding:22px 0}
-.passo{display:grid;grid-template-columns:4fr 5fr;gap:clamp(28px,4vw,60px);padding:26px 0 46px}
-.passo+.passo{border-top:1px solid #AEBBB3}
-.conta{display:grid;grid-template-columns:64px 1fr;align-content:start}
-.conta time{font-weight:600;line-height:1.72rem;font-variant-numeric:tabular-nums;color:var(--esm)}
-.conta h4{font-size:1.42rem;line-height:1.22;font-weight:600;font-stretch:88%}
-.conta p{grid-column:2;color:var(--cinza);margin-top:9px}
-.ui{background:#fff;color:#101828;border-radius:8px;box-shadow:0 0 0 1px #BCC7C0;font:400 14px/1.5 Inter,system-ui,sans-serif;font-stretch:100%;overflow:hidden}
-
-/* a gravacao aberta na largura da pagina */
-.grava{background:var(--mata);color:#fff}
-.grava .abre2{margin-bottom:64px}.grava .txt{color:#CFE0D7}
-.toque{display:grid;grid-template-columns:auto 1fr;gap:0 26px;align-items:center}
-.toque>button{width:76px;height:76px;border:0;border-radius:50%;background:var(--ouro);color:var(--tinta);display:grid;place-items:center;transition:background .18s}.toque>button:hover{background:#F6D272}
-.toque>button svg{width:26px;height:26px;fill:currentColor}
-.onda{display:flex;align-items:center;justify-content:space-between;height:150px;cursor:pointer}
-.onda i{width:.42%;height:100%;background:#4E8069;transform:scaleY(var(--a));transition:background .15s}
-.onda i.ja{background:var(--ouro)}
-.regua{grid-column:2;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;color:#A9C6B8;font-size:1rem;padding-top:10px}
-.fala2{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:54px}
-.fala2 button{border:0;background:none;text-align:left;padding:16px 0 0;border-top:2px solid #3C6F59;color:#CFE0D7;display:flex;flex-direction:column;justify-content:flex-start;line-height:1.42;transition:color .2s,border-color .2s}
-.fala2 button span{display:flex;justify-content:space-between;font-weight:600;color:#fff;margin-bottom:5px}.fala2 time{font-weight:400;font-variant-numeric:tabular-nums;color:#A9C6B8}
-.fala2 button:hover,.fala2 .ag2{color:#fff;border-color:var(--ouro)}
-.resumo{display:grid;grid-template-columns:3fr 8fr;gap:40px;margin-top:70px;align-items:start}
-.resumo h3{font-size:2rem}.resumo li{font-size:1.28rem;line-height:1.4;padding-bottom:12px}
-
-/* discador: a lista sendo riscada */
-.disc .abre2{align-items:start}
-.placar{font-size:1.2rem;border-top:3px solid var(--tinta);display:flex;flex-wrap:wrap;gap:4px 34px;padding:16px 0}
-.placar b{font-variant-numeric:tabular-nums}.placar button{margin-left:auto;background:none;border:0;padding:0;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.disca li{display:grid;grid-template-columns:5fr 4fr 3fr;gap:20px;align-items:center;padding:11px 18px;margin-inline:-18px;border-top:1px solid var(--linha);transition:background .25s,color .25s}
-.disca b{font-size:clamp(1.7rem,3.1vw,2.9rem);line-height:1.18;font-weight:600;font-stretch:72%;justify-self:start;background:linear-gradient(currentColor,currentColor) 0 54%/0 3px no-repeat;transition:background-size .45s cubic-bezier(.4,0,.2,1)}
-.disca span{color:var(--cinza);transition:color .25s}.disca span:last-child{text-align:right;font-weight:600}
-.disca .foi{color:#63736A}.disca .foi b{background-size:100% 3px}
-.disca .ligando{background:#FBF0D3}.disca .ligando span{color:var(--tinta)}
-.disca .atendeu{background:var(--folha);color:#fff}.disca .atendeu span{color:#fff}
-
-/* gestor e fila */
-.gestor{background:var(--claro)}
-.duas{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,6vw,84px)}
-.duas>div{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:0}
-.duas h2{font-size:clamp(2.4rem,3.9vw,3.7rem)}.duas .txt{margin:18px 0 34px;color:var(--cinza)}
-.duas .ui{align-self:start}
-
-/* aplicativo */
-.app{padding-bottom:0;overflow:clip}
-.app .faixa{display:grid;grid-template-columns:6fr 6fr;gap:40px;align-items:start}
-.app .txt{margin:24px 0 0;color:var(--cinza)}
-.fones{display:flex;justify-content:flex-end;height:560px}
-.ap{box-shadow:none;position:relative;z-index:1}.ap+.ap{z-index:2}
-
-/* as funcoes, como numa lista de verdade */
-.tudo{background:var(--claro)}
-.letras{columns:3;column-gap:44px;margin-top:clamp(44px,5vw,70px);column-rule:1px solid #C3D0C9}
-.letras>div{break-inside:avoid;padding-bottom:20px}
-.letras h3{font-size:2.9rem;color:var(--esm);border-bottom:2px solid var(--ouro);padding-bottom:5px;margin-bottom:9px}
-.letras dt{font-weight:700;font-stretch:88%;line-height:1.3;padding-top:5px}
-.letras dd{margin:0 0 6px;font-size:1rem;line-height:1.38;color:var(--cinza)}
-
-/* duvidas */
-.duvidas .faixa{display:grid;grid-template-columns:3fr 8fr;gap:40px}
-.duvidas dl{columns:2;column-gap:56px}.duvidas dl div{break-inside:avoid;padding-bottom:34px}
-.duvidas dt{font-weight:600;font-size:1.28rem;line-height:1.26;font-stretch:88%;margin-bottom:8px}
-.duvidas dd{margin:0;color:var(--cinza)}
-
-/* convite */
-.convite{background:var(--mata);color:#fff;padding-bottom:0}
-.convite h2{font-size:clamp(3.4rem,8.8vw,8.6rem);line-height:.87;letter-spacing:-.022em;max-width:9em}
-.pede{display:flex;flex-wrap:wrap;gap:26px 60px;align-items:end;justify-content:space-between;margin-top:44px}
-.pede p{font-size:1.28rem;line-height:1.42;max-width:38ch;color:#CFE0D7}.pede p a{color:#fff;text-underline-offset:4px}
-.convite .botao{font-size:1.28rem;padding:21px 32px}
-footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid #2C6350;margin-top:clamp(70px,9vw,130px);padding-block:26px;color:#A9C6B8;font-size:1rem}
-
-@media(max-height:760px) and (min-width:901px){h1{font-size:clamp(3.2rem,6.2vw,5.4rem)}.diz{padding-top:26px}.diz p{margin:16px 0 18px}.palco{margin-top:30px}}
-@media(max-width:1180px) and (min-width:901px){.ap{zoom:.84}.time .lg{display:none}.letras{column-gap:30px}.duas{gap:32px}.mds button{padding:0 8px}}
-@media(max-width:900px){
- body{font-size:17px}.faixa{width:calc(100% - 44px)}
- nav img{height:30px}nav div a:not(.botao),nav .botao span{display:none}nav{padding-block:10px}
- .topo{background:linear-gradient(var(--mata) calc(100% - 190px),#fff 0)}
- .nomes{position:relative;left:-22px;right:auto;width:100vw;height:132px;columns:1;border:0;border-bottom:1px solid #2C6350;padding:10px 22px 0;font-size:15px}.nomes b,.nomes span:nth-of-type(-n+9){display:none}
- .diz{width:auto;padding-top:26px}h1{font-size:clamp(3.4rem,16.4vw,5.4rem)}.diz p{font-size:1.16rem;margin:18px 0 22px}
- .palco{margin-top:38px}.etapas,.modos.modos{gap:2px}.etapas button,.modos.modos button{flex:1 1 auto;padding:10px 4px 9px;font-size:.96rem;font-stretch:80%}
- .viva,.janela.janela{border-radius:0 0 8px 8px}
- .viva .tela{width:100%;height:500px}.viva .lat,.viva .topo2{display:none}
- .viva .barra{height:46px;padding:0 12px;font-size:13.5px}.viva .barra .selo,.viva .barra .l,.viva .barra .r,.viva .barra .so{display:none}
- .qua{padding:12px 12px 0;gap:10px}.nums{grid-template-columns:1.35fr 1fr}.nums>div{padding:9px 12px}.nums>div:nth-child(n+3){display:none}.nums b{font-size:18px;line-height:24px}
- .trilho{display:flex;gap:10px;transition:translate .8s cubic-bezier(.3,0,.1,1);translate:calc(var(--col,0)*-1*(64% + 10px)) 0}.coluna{flex:0 0 64%}
- .salta,.viva .lig{right:12px;top:auto;bottom:12px}.papo{width:270px}.papo .ms{min-height:150px}.viva .lig{width:210px;height:330px}.viva .vd-b button{width:34px!important;height:34px!important}.viva .vd-b>div{gap:6px}.viva .vd-p{bottom:88px!important}
- .abre2,.resumo,.duas,.duvidas .faixa,.app .faixa{grid-template-columns:minmax(0,1fr);gap:22px}.abre2{margin-bottom:34px}.grava .abre2{margin-bottom:40px}
- .dia1{grid-template-columns:minmax(0,1fr);gap:0}.dia1>h3{position:static;padding:16px 0 0}.passo{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 0 36px}.conta{grid-template-columns:56px 1fr}
- .kan{padding:10px;gap:8px}.kan>div{padding:8px}.kan>div>b small{display:none}.kan .vaga{height:101px}.visto .kc.anda{translate:calc(100% + 24px) 0}.kc{padding:10px 9px}
- .toque{gap:0 16px}.toque>button{width:58px;height:58px}.onda{height:96px}.onda i:nth-child(2n){display:none}.onda i{width:.9%}
- .fala2{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:34px}.resumo{margin-top:44px;gap:14px}.resumo li{font-size:1.14rem}
- .disca li{grid-template-columns:1fr auto;gap:0 12px}.disca span:nth-child(2){grid-row:2}.disca span:last-child{grid-column:2;grid-row:1/3}.placar{gap:4px 20px;font-size:1.06rem}.placar button{margin:6px 0 0;flex-basis:100%;text-align:left}
- .duas{gap:72px}.duas>div{display:block}.time .lg,.fila .av{display:none}.time li{padding-inline:12px;gap:9px}.time .av{display:none}.time .pil2{width:124px;padding:0 8px;font-size:12px}.time button,.time .vz{width:64px}
- .sts{gap:14px;padding-inline:12px}.escuta .ln{flex-wrap:wrap}.mds button{padding:0 9px}.fila time{display:block;margin:0}.fila li{padding-inline:14px}
- .fones{zoom:.74;justify-content:center;height:600px;margin-top:20px}.ap+.ap{margin-left:-92px}
- .letras{columns:1}.duvidas dl{columns:1}
-}
-@media(min-width:600px) and (max-width:900px){.letras,.duvidas dl{columns:2}.nomes{columns:2;column-gap:40px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-</style>
-<link rel="stylesheet" href="crm.css">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="crm.css">
 </head>
 <body>
-<div class="barra-topo"><nav class="faixa"><a href="./" aria-label="Rumovi, início"><img src="marca/logo-escuro.svg" alt="Rumovi" width="1259" height="308"></a><div><a href="#demo">Ver funcionando</a><a href="#funcoes">Funções</a><a href="#duvidas">Dúvidas</a><a class="botao" href="#convite">Agendar<span> demonstração</span></a></div></nav></div>
+<div class="barra-topo"><nav class="faixa" aria-label="Principal"><a href="index.html" aria-label="Rumovi, início"><img src="marca/logo-escuro.svg" alt="Rumovi" width="1259" height="308"></a><div><a href="ligacoes.html">Ligações</a><a href="whatsapp.html">WhatsApp</a><a href="gestao.html">Gestão</a><a href="funcoes.html">Funções</a><a href="duvidas.html">Dúvidas</a><details class="menu"><summary>Menu</summary><ul><li><a href="index.html" aria-current=page>Início</a></li><li><a href="ligacoes.html">Ligações</a></li><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="gestao.html">Gestão</a></li><li><a href="funcoes.html">Funções</a></li><li><a href="duvidas.html">Dúvidas</a></li></ul></details><a class="botao" href="demonstracao.html">Agendar<span> demonstração</span></a></div></nav></div>
 <header class="topo" id="topo"><div class="faixa">
  <div class="nomes" id="nomes" aria-hidden="true"></div>
  <div class="diz"><h1>Ligue, converse e venda na mesma tela</h1>
   <p>O Rumovi é o CRM com WhatsApp, chamada de vídeo e telefone dentro da ficha do cliente.</p>
-  <div class="acoes"><a class="botao" href="#convite">Agendar demonstração</a><a href="#demo">Mexer na tela</a></div></div>
+  <div class="acoes"><a class="botao" href="demonstracao.html">Agendar demonstração</a><a href="#demo">Mexer na tela</a></div></div>
  <div class="palco" id="palco">
   <div class="etapas" id="etapas" role="group" aria-label="Etapas de uma venda"><button type="button">Anúncio</button><button type="button">Conversa</button><button type="button">Ligação</button><button type="button">Venda</button></div>
   <div class="viva" id="viva" role="img" aria-label="Tela do Rumovi: Renata chega do anúncio, conversa pelo WhatsApp, atende uma chamada de vídeo e vira venda"></div>
@@ -291,123 +48,27 @@ footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;bo
 </div></section>
 
 <section class="grava" id="grava"><div class="faixa">
- <div class="abre2"><h2>Desligou, já está anotado</h2><p class="txt">A gravação e o resumo ficam no histórico do cliente. Se outro vendedor assumir, ele sabe o que foi combinado.</p></div>
+ <div class="abre2"><h2>Desligou, já está anotado</h2><p class="txt">A gravação e o resumo ficam no histórico do cliente. Ninguém precisa lembrar de cabeça o que foi combinado.</p></div>
  <div class="toque" id="toque"><button type="button" aria-label="Tocar gravação de exemplo, sem som"><svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg></button><div class="onda" id="onda" aria-hidden="true"></div><div class="regua"><span id="onde">0:00</span><span>4:12</span></div></div>
  <div class="fala2" id="fala2"><button type="button" data-s="8"><span>Renata<time>0:08</time></span>Gostei do projeto, só faltou o granito.</button><button type="button" data-s="41"><span>Júlia<time>0:41</time></span>Com o granito fica em 18 mil e 400.</button><button type="button" data-s="86"><span>Renata<time>1:26</time></span>E o prazo? Preciso dela até março.</button><button type="button" data-s="123"><span>Júlia<time>2:03</time></span>Confirmo com a fábrica e te ligo às 15h.</button></div>
  <div class="resumo"><h3>Resumo da IA</h3><ul><li>Gostou do projeto e quer o tampo de granito.</li><li>Achou o prazo longo. Precisa da cozinha até março.</li><li>Combinado: Júlia confirma o prazo hoje às 15h.</li></ul></div>
-</div></section>
-
-<section class="disc" id="discador"><div class="faixa">
- <div class="abre2"><h2>Seu vendedor fala. O Rumovi disca.</h2><p class="txt">Escolha a lista de clientes. O sistema liga, tenta de novo quem não atendeu e passa para o vendedor quando alguém atende.</p></div>
- <div class="placar"><span><b id="cD">128</b> discadas</span><span><b id="cA">46</b> atendidas</span><span><b id="cC">37</b> na caixa postal</span><button type="button" id="denovo">Discar de novo</button></div>
- <ul class="disca" id="disca"></ul>
-</div></section>
-
-<section class="gestor" id="gestor"><div class="faixa duas">
- <div><h2>Acompanhe a equipe sem interromper</h2><p class="txt">Veja quem está em ligação e ouça ao vivo as chamadas por telefone.</p><div class="ui"><div class="cb"><b>Vendedores</b><small>Agora</small></div><div class="sts"><div><b>2</b><small style="--c:#15803D">Falando</small></div><div><b>1</b><small style="--c:#B8903F">Esperando</small></div><div><b>1</b><small style="--c:#EAB308">Intervalo</small></div></div><ul class="time" id="time"></ul><div class="escuta" id="escuta" aria-live="polite"><span>Clique em Ouvir para acompanhar uma ligação.</span></div></div></div>
- <div><h2>Responda quem espera há mais tempo</h2><p class="txt">A conversa parada sobe para o começo da fila.</p><div class="ui"><div class="cb"><b>Esperando resposta</b><small>Mais antigos primeiro</small></div><div id="espera"></div></div></div>
 </div></section>
 
 <section class="app" id="app"><div class="faixa">
  <div><h2>O vendedor sai, o CRM vai junto</h2><p class="txt">No aplicativo ele atende, liga, responde e consulta a ficha. A conversa e o histórico são os mesmos do computador, em Android e iPhone.</p></div>
  <div class="fones" aria-hidden="true" inert><div class="ap" style="--h:#fff"><div><div class="hr">10:04</div><div class="mini" id="ap1"></div></div></div><div class="ap"><div><div class="hr">10:04</div><div class="mini" id="ap2"></div></div></div></div>
 </div></section>
-
-<section class="tudo" id="funcoes"><div class="faixa"><h2>Funções de A a W</h2><div class="letras"><div><h3>A</h3><dl><dt>Agenda</dt><dd>Lembrete de retorno na tela e no celular.</dd><dt>Anúncios</dt><dd>Quem chama pelo anúncio já entra como cliente.</dd><dt>Áudio em texto</dt><dd>Leia a nota de voz sem precisar ouvir.</dd></dl></div>
-<div><h3>C</h3><dl><dt>Catálogo</dt><dd>Seus produtos à mão durante a conversa.</dd><dt>Chamada de vídeo</dt><dd>Pelo WhatsApp, dentro da ficha.</dd><dt>Cliente repetido</dt><dd>Aviso quando o contato já existe.</dd></dl></div>
-<div><h3>D</h3><dl><dt>Discador</dt><dd>Liga para a lista e passa quem atendeu.</dd><dt>Documentos</dt><dd>Os arquivos do cliente num lugar só.</dd></dl></div>
-<div><h3>E</h3><dl><dt>Escuta ao vivo</dt><dd>O gestor ouve e orienta ligações por telefone.</dd><dt>Etiquetas</dt><dd>Para separar as conversas do WhatsApp.</dd></dl></div>
-<div><h3>F</h3><dl><dt>Ficha do cliente</dt><dd>Conversas, ligações e negócio juntos.</dd><dt>Funil</dt><dd>As etapas da venda, com o valor de cada uma.</dd></dl></div>
-<div><h3>G</h3><dl><dt>Gravação</dt><dd>A ligação fica guardada no histórico.</dd></dl></div>
-<div><h3>I</h3><dl><dt>Importação</dt><dd>Sua planilha de clientes vira cadastro.</dd></dl></div>
-<div><h3>L</h3><dl><dt>Ligação por telefone</dt><dd>Para quem não usa WhatsApp.</dd><dt>Ligação por WhatsApp</dt><dd>Chamada de voz com um clique.</dd></dl></div>
-<div><h3>M</h3><dl><dt>Meta do mês</dt><dd>Quanto já vendeu e quanto falta.</dd><dt>Mensagem traduzida</dt><dd>Converse com cliente de outro idioma.</dd></dl></div>
-<div><h3>P</h3><dl><dt>Permissões</dt><dd>Cada cargo vê o que precisa ver.</dd></dl></div>
-<div><h3>R</h3><dl><dt>Ranking</dt><dd>Quem vendeu mais no mês.</dd><dt>Relatórios</dt><dd>Vendas por período e por vendedor.</dd><dt>Resumo por IA</dt><dd>O que foi combinado em cada ligação.</dd><dt>Roteiro</dt><dd>As perguntas que qualificam o cliente.</dd></dl></div>
-<div><h3>T</h3><dl><dt>Troca de vendedor</dt><dd>O cliente muda de mãos com o histórico.</dd></dl></div>
-<div><h3>W</h3><dl><dt>WhatsApp da equipe</dt><dd>As conversas de todos numa página.</dd></dl></div></div></div></section>
-
-<section class="duvidas" id="duvidas"><div class="faixa"><h2>Dúvidas</h2><dl><div><dt>Como começa?</dt><dd>Com uma demonstração. Depois seus clientes entram por planilha, o WhatsApp é conectado e cada vendedor aprende pelos tutoriais dentro do CRM.</dd></div><div><dt>Preciso trocar meu número de WhatsApp?</dt><dd>Não. Você conecta o número que já usa, lendo um QR Code.</dd></div><div><dt>É a conexão oficial da Meta?</dt><dd>Não. Ela funciona como o WhatsApp Web, e existe risco de o WhatsApp bloquear o número. Na demonstração explicamos como reduzir esse risco.</dd></div><div><dt>Funciona no celular?</dt><dd>Sim, em Android e iPhone. O vendedor atende, liga e consulta a ficha pelo aplicativo.</dd></div><div><dt>Consigo trazer meus clientes?</dt><dd>Sim, por planilha. Você confere quem já existe antes de importar.</dd></div><div><dt>As ligações são gravadas?</dt><dd>Sim. Sua empresa deve avisar o cliente sobre a gravação.</dd></div><div><dt>Quanto custa?</dt><dd>Depende do tamanho da equipe e do uso de telefone. Passamos o valor na demonstração.</dd></div></dl></div></section>
+<section class="claro"><div class="faixa"><h2>Veja cada parte de perto</h2><div class="indice">
+<a href="ligacoes.html"><b>Ligações</b><span>WhatsApp, vídeo, telefone e o discador que liga sozinho.</span></a>
+<a href="whatsapp.html"><b>WhatsApp</b><span>As conversas da equipe, com áudio em texto e tradução.</span></a>
+<a href="gestao.html"><b>Gestão</b><span>Quem está em ligação, a meta, os relatórios e o que cada cargo vê.</span></a>
+<a href="funcoes.html"><b>Funções</b><span>A lista completa, de A a W.</span></a>
+</div></div></section>
 </main>
-<section class="convite" id="convite"><div class="faixa">
- <h2>Veja o Rumovi fazendo uma ligação</h2>
- <div class="pede"><p>Escreva para <a href="mailto:suporte@rumovi.com">suporte@rumovi.com</a> dizendo o que sua empresa vende e quantas pessoas atendem.</p><a class="botao" id="plugue" href="mailto:suporte@rumovi.com?subject=Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20Rumovi&body=O%20que%20minha%20empresa%20vende%3A%0AQuantas%20pessoas%20atendem%3A%0AMelhor%20hor%C3%A1rio%3A">Agendar demonstração</a></div>
- <footer><span>Rumovi. Os clientes, vendedores e valores desta página são inventados.</span><a href="privacidade.html">Privacidade</a></footer>
-</div></section>
-<script src="crm.js"></script>
-<script>
-const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)],calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
-// Barras de voz: alturas fixas por indice, para nao mudar a cada carregamento
-const barras=n=>Array.from({length:n},(_,i)=>{const a=.22+.78*Math.abs(Math.sin(i*1.7)*Math.cos(i*.43));return `<i style="--a:${a.toFixed(2)};--t:${(.28+(i*37%23)/60).toFixed(2)}s"></i>`}).join("");
-
-/* ---- pagina da lista: nomes inventados, em ordem, com a Renata no meio ---- */
-const SOBRE="Abreu Aguiar Almeida Alves Amaral Andrade Antunes Araújo Assis Avelar Ávila *Azevedo Azevedo Bacelar Baptista Barbosa Barreto Barros Bastos Batista Bento Bezerra Borges Braga Brandão Brito Bueno Cabral Caldas Camargo Campos Cardoso Carneiro Carvalho Castro Cavalcante Chaves Coelho Cordeiro Corrêa Costa Coutinho Cruz Cunha Dantas Dias Diniz Domingues Duarte Dutra Esteves Evangelista Fagundes Falcão Farias Fernandes Ferraz Ferreira Figueiredo Fonseca Franco Freitas Furtado Galvão Garcia Gomes Gonçalves Guedes Guerra Guimarães".split(" "),
- NOME="Marcos Lúcia Paulo Sandra Rafael Bianca Otávio Célia Jorge Vera Tiago Ivone".split(" ");
-let letra="";$("#nomes").innerHTML=SOBRE.map((s,i)=>{const ela=s[0]==="*",n=ela?"Azevedo":s,a=n[0].normalize("NFD")[0],tel=`90000-0${String(ela?11:(i*37+120)%880+100).padStart(3,"0")}`;let h="";if(a!==letra){letra=a;h=`<b>${a}</b>`}
- return h+`<span class="${ela?"ela":""}" data-t="${tel}">${n} ${ela?"Renata":NOME[i*5%12]}<i></i>${ela?'<svg viewBox="0 0 260 43" preserveAspectRatio="none"><path pathLength="1" d="M226 9C170-1 60 0 22 9-8 17 0 33 40 38c62 7 168 5 202-6 26-9 14-22-34-27"/></svg>':""}</span>`}).join("");
-// a pagina da lista desce ate o comeco da tela do CRM
-const altura=()=>$("#nomes").style.setProperty("--alto",$("#palco").offsetTop+"px");new ResizeObserver(altura).observe($(".diz"));addEventListener("resize",altura);altura();
-
-/* ---- demonstracao (crm.js) ---- */
-const demo=demoCRM($("#janela"),$$("#modos button"),{calmo});
-
-/* ---- abertura: a mesma moldura do CRM, com a venda andando sozinha ---- */
-const viva=$("#viva"),RENATA='<div class="q"><img src="marca/renata-foto.webp" alt=""><div><b>Renata Azevedo</b><small>Cozinha planejada</small></div></div><span>R$ 18.400<em>agora</em></span>';
-viva.innerHTML=`<div class="tela" inert><div class="barra falando" hidden><div class="l"></div><div><span class="desl">${$("#janela .fim, #janela .desl")?.innerHTML||""}</span><span class="selo zap">WhatsApp</span><span class="txt2">Falando<span class="so"> com Renata Azevedo</span> (<span class="rel">00:00</span>)</span></div><div class="r"><span class="grav"><i></i>Gravando</span></div></div><div class="casca"><div class="lat">${$("#janela .lat").innerHTML}</div><div class="miolo"><div class="topo2">${$("#janela .topo2").innerHTML}</div><div class="qua"><div class="nums"><div>Meta do mês<b class="mt">R$ 71.200</b><div class="br"><i></i></div></div><div>Ligações hoje<b class="lh">38</b>27 atendidas</div><div>Esperando resposta<b>4</b>a mais antiga há 12 min</div><div>Retornos de hoje<b>6</b>próximo às 10:00</div></div>
-<div class="trilho">${[["Novo","#1890FF",[["Bianca Moura","Guarda-roupa","R$ 9.200","há 12 min"],["Obra Jardim Sul","Três cozinhas","R$ 54.000","há 1 h"],["Rafael Dias","Painel de TV","R$ 4.100","ontem"]]],["Em contato","#B8903F",[["Paulo Ribas","Sala","R$ 11.300","há 1 h"],["Transportes Lima","Escritório","R$ 22.000","ontem"]]],["Em negociação","#722ED1",[["Marcos Teixeira","Escritório","R$ 30.900","hoje"],["Clínica Vida Nova","Recepção","R$ 26.500","hoje"]]],["Ganho","#15803D",[["Sandra Melo","Sala","R$ 12.700","ontem"],["Padaria Aurora","Balcão","R$ 16.800","segunda"]]]].map(([n,c,l])=>`<div class="coluna" style="--c:${c}"><b>${n}<small>${l.length}</small></b>${l.map(([a,b,v,h])=>`<div class="ca"><b>${a}</b><small>${b}</small><span>${v}<em>${h}</em></span></div>`).join("")}</div>`).join("")}</div></div></div></div></div>`;
-$$("[data-id]",viva).forEach(e=>e.removeAttribute("data-id"));$$(".lat-i",viva).forEach((e,i)=>e.classList.toggle("on",i===0));
-const tv=$(".tela",viva),cart=document.createElement("div"),cols=$$(".coluna",viva),et=$$("#etapas button"),bv=$(".barra",viva);cart.className="ca dela";cart.innerHTML=RENATA;
-const cabeViva=()=>{const w=viva.clientWidth,c=innerWidth<=900,r=Math.max(1100,w);tv.style.width=c?"":r+"px";tv.style.zoom=c?"":w/r};new ResizeObserver(cabeViva).observe(viva);cabeViva();
-const SALTA=['<div class="salta avs"><img src="marca/renata-foto.webp" alt=""><span><b>Cliente novo do anúncio</b><small>Renata Azevedo, cozinha planejada</small></span></div>',
- '<div class="salta papo"><div class="pt"><img src="marca/renata-foto.webp" alt=""><span><b>Renata Azevedo</b><small>online</small></span></div><div class="ms"><p style="--d:.3s">Oi! Queria um orçamento de cozinha.</p><p class="eu3" style="--d:1s">Oi, Renata! Já preparei um para você.</p><p style="--d:1.900s">Pode me ligar por vídeo?</p></div></div>',
- '<div class="salta lig"><div class="vd"><img class="cli" src="marca/renata.webp" alt=""><div class="vd-t"><div><b>Renata Azevedo</b><span class="h"><span class="rel">00:00</span></span></div></div><div class="vd-p"><img src="marca/julia.webp" alt=""></div><div class="vd-b"></div></div></div>',
- '<div class="salta avs"><span class="ok2">✓</span><span><b>Venda fechada: R$ 18.400</b><small>Gravação e resumo salvos na ficha</small></span></div>'];
-let cenaN=-1,tC,tR,segundos=0;
-function etapa(n,solta){clearTimeout(tC);clearInterval(tR);const z=parseFloat(tv.style.zoom)||1,antes=cart.isConnected&&cart.getBoundingClientRect();cenaN=n;
- et.forEach((b,i)=>{b.setAttribute("aria-pressed",i===n);b.className=i<n?"foi":"";if(i===n){void b.offsetWidth;b.className=calmo||solta?"foi":"corre"}});
- $(".trilho",viva).style.setProperty("--col",n);cols[n].children[0].after(cart);cart.classList.toggle("ganhou",n===3);cols.forEach(c=>$("small",c).textContent=c.children.length-1);
- if(!calmo){if(antes&&n){const d=cart.getBoundingClientRect();cart.animate([{translate:`${(antes.left-d.left)/z}px ${(antes.top-d.top)/z}px`,rotate:"0deg"},{rotate:"3deg",offset:.5},{translate:"0 0",rotate:"0deg"}],{duration:800,easing:"cubic-bezier(.4,0,.1,1)"})}else cart.animate([{opacity:0,translate:"0 -26px"},{opacity:1,translate:"0 0"}],{duration:600,easing:"ease-out"})}
- $(".salta",viva)?.remove();tv.insertAdjacentHTML("beforeend",SALTA[n]);bv.hidden=n!==2;$(".mt",viva).textContent=n===3?"R$ 89.600":"R$ 71.200";$(".nums .br i",viva).style.width=n===3?"90%":"71%";$(".lh",viva).textContent=n>1?39:38;
- if(n===2){$(".lig .vd-b",viva).innerHTML=`<div>${["cam","mic","fim"].map(k=>`<button type="button" tabindex="-1" class="${k}">${BOT[k]}</button>`).join("")}</div>`;segundos=0;tR=setInterval(()=>{segundos++;$$(".rel",viva).forEach(e=>e.textContent="00:"+String(segundos).padStart(2,"0"))},1000)}
- if(!calmo)tC=setTimeout(()=>etapa((n+1)%4),solta?9000:4600)}
-const svgB=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,BOT={cam:svgB('<rect x="2.500" y="6" width="13" height="12" rx="2"/><path d="m15.500 10.500 6-3.500v10l-6-3.500"/>'),mic:svgB('<rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/>'),fim:svgB('<path d="M3 14.500c0-1.600 4-4.500 9-4.500s9 2.900 9 4.500v2h-5v-2.700a14 14 0 0 0-8 0v2.700H3z"/>')};
-$(".desl",viva).innerHTML=BOT.fim;$(".desl svg",viva).style.transform="none";$(".desl svg",viva).style.fill="none";
-et.forEach((b,i)=>b.onclick=()=>etapa(i,true));
-// para fora da tela nao precisa rodar
-new IntersectionObserver(([e])=>{if(e.isIntersecting)etapa(Math.max(0,cenaN));else{clearTimeout(tC);clearInterval(tR)}},{threshold:.05}).observe(viva);
-
-/* ---- cada cena so roda enquanto aparece ---- */
-const quando=(el,entra,sai,t=.45)=>new IntersectionObserver(([e])=>e.isIntersecting?entra():sai?.(),{threshold:t}).observe(el);
-let estreou=false;quando($("#janela"),()=>{if(!estreou&&!demo.modo())demo.liga("whats");estreou=true},null,.5);
-$$(".passo").forEach(p=>quando(p,()=>p.classList.add("visto"),null,.4));
-// os dois celulares usam a mesma demonstracao, no desenho do aplicativo
-let pronto=false;new IntersectionObserver(([e],o)=>{if(!e.isIntersecting||pronto)return;pronto=true;o.disconnect();demoCRM($("#ap1"),[],{calmo,cel:true}).liga("video");demoCRM($("#ap2"),[],{calmo,cel:true}).liga("texto")},{rootMargin:"600px"}).observe($("#app"));
-/* ---- gravacao: sem som, o marcador anda 12x mais rapido que a ligacao ---- */
-const onda=$("#onda"),DUR=252,tq=$("#toque"),falas=$$("#fala2 button");onda.innerHTML=barras(130);
-let pos=0,tocando=0;const vaiPara=s=>{pos=Math.min(DUR,s);$$("i",onda).forEach((e,i)=>e.classList.toggle("ja",pos>0&&i/130<=pos/DUR));$("#onde").textContent=mm(Math.round(pos));let k=-1;falas.forEach((f,i)=>{if(+f.dataset.s<=pos)k=i});falas.forEach((f,i)=>f.classList.toggle("ag2",i===k&&pos<DUR))};
-const toca=on=>{clearInterval(tocando);tocando=0;if(on){if(pos>=DUR)pos=0;tocando=setInterval(()=>{vaiPara(pos+1.2);if(pos>=DUR)toca(false)},100)}$("button",tq).setAttribute("aria-label",on?"Pausar gravação de exemplo":"Tocar gravação de exemplo, sem som");$("svg",tq).innerHTML=on?'<path d="M4 2h4v16H4zM12 2h4v16h-4z"/>':'<path d="M5 2l13 8-13 8z"/>'};
-$("button",tq).onclick=()=>toca(!tocando);onda.onclick=e=>{const r=onda.getBoundingClientRect();vaiPara((e.clientX-r.left)/r.width*DUR)};falas.forEach(f=>f.onclick=()=>vaiPara(+f.dataset.s));
-/* ---- discador: quem foi tentado sai riscado, quem atende acende ---- */
-const lista=[["Marcos Teixeira","Maringá, escritório","Tenta de novo às 15h"],["Clínica Vida Nova","Londrina, recepção","Caixa postal"],["Paulo Ribas","Cambé, sala","Júlia na linha"],["Sandra Melo","Londrina, cozinha",""],["Obra Jardim Sul","Ibiporã, três cozinhas",""]],disca=$("#disca"),pe=n=>n.split(" ").slice(0,2).map(x=>x[0]).join(""),soma=(id,v)=>$(id).textContent=v;let td=[];
-const zera=()=>{td.forEach(clearTimeout);td=[];soma("#cD",128);soma("#cA",46);soma("#cC",37);disca.innerHTML=lista.map(([n,c])=>`<li><b>${n}</b><span>${c}</span><span>Na fila</span></li>`).join("")};zera();
-function roda(){zera();const li=[...disca.children],fim=i=>{li[i].className=i===2?"atendeu":"foi";li[i].lastChild.textContent=lista[i][2];if(i===1)soma("#cC",38);if(i===2)soma("#cA",47)};if(calmo){soma("#cD",131);[0,1,2].forEach(fim);return}
- for(let i=0;i<3;i++){td.push(setTimeout(()=>{li[i].className="ligando";li[i].lastChild.textContent="Ligando…";soma("#cD",129+i)},500+i*2000),setTimeout(fim,1900+i*2000,i))}}
-let rodou=false;quando(disca,()=>{if(!rodou){rodou=true;roda()}},null,.4);$("#denovo").onclick=roda;
-// gestor
-const equipe=[["Júlia","Falando",134,38,"#DCF3E4"],["Caio","Falando",47,31,"#DCF3E4"],["Bruna","Esperando",22,27,"#F7ECD3"],["Rafael","Intervalo",310,19,"#FDF3C7"]],time=$("#time"),escuta=$("#escuta");let ouvindo=-1,modo=0;
-const MOD=[["Só ouvir","Você escuta a ligação. Ninguém te ouve."],["Vendedor","Só o vendedor te ouve. O cliente não."],["Todos","Você entra na conversa com os dois."]];
-function mm(s){return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
-time.innerHTML=equipe.map(([n,e,s,l,f],i)=>`<li><span class="av">${i?n[0]:'<img src="marca/julia-foto.webp" alt="">'}</span><b>${n}</b><span class="pil2" style="--f:${f}">${e}<span>${mm(s)}</span></span><span class="lg">${l}<small>ligações</small></span>${i<2?`<button type="button" aria-pressed="false" data-i="${i}" aria-label="Ouvir ${n}">Ouvir</button>`:'<span class="vz"></span>'}</li>`).join("");
-function mostra(){$$("button",time).forEach(x=>{const on=+x.dataset.i===ouvindo;x.setAttribute("aria-pressed",on);x.textContent=on?"Sair":"Ouvir"});escuta.className="escuta"+(ouvindo<0?"":" fala");if(ouvindo<0)return escuta.innerHTML="<span>Clique em Ouvir para acompanhar uma ligação.</span>";
- escuta.innerHTML=`<div class="ln"><span>Modo Spy em <b>${equipe[ouvindo][0]}</b></span><div class="voz" aria-hidden="true">${barras(26)}</div></div><div class="ln"><div class="mds" role="group" aria-label="Com quem falar">${MOD.map(([n],i)=>`<button type="button" aria-pressed="${i===modo}">${n}</button>`).join("")}</div></div><small>${MOD[modo][1]}</small>`;
- $$(".mds button",escuta).forEach((b,i)=>b.onclick=()=>{modo=i;mostra();$$(".mds button",escuta)[i].focus({preventScroll:true})})}
-$$("button",time).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ouvindo=ouvindo===i?-1:i;modo=0;mostra()});
-let tg;quando($("#time"),()=>{clearInterval(tg);tg=setInterval(()=>equipe.forEach((p,i)=>{p[2]++;$(".pil2 span",time.children[i]).textContent=mm(p[2])}),1000)},()=>clearInterval(tg),.3);
-// fila de espera
-const gente=[["Transportes Lima","Pode mandar o contrato","2 dias"],["Renata Azevedo","Pode me ligar para fechar?","5 h"],["Paulo Ribas","Ainda tem disponível?","1 h"],["Bianca Moura","Qual o prazo de entrega?","12 min"]],cx=$("#espera");
-function espera(){cx.innerHTML=`<ul class="fila">${gente.map(([n,m,t])=>`<li><span class="av">${pe(n)}</span><span><b>${n}</b><time>há ${t}</time><small>${m}</small></span><button type="button" aria-label="Responder ${n}">Responder</button></li>`).join("")}</ul>`;cx.style.minHeight="";cx.style.minHeight=cx.offsetHeight+"px";
- $$("button",cx).forEach(b=>b.onclick=()=>{const li=b.closest("li"),ul=li.parentNode;li.classList.add("vai");setTimeout(()=>{li.remove();const p=$("button",ul);if(p)p.focus({preventScroll:true});else{ul.outerHTML='<div class="vazio">Ninguém esperando.<button type="button" class="botao">Ver de novo</button></div>';$("button",cx).onclick=espera}},calmo?0:250)})}
-espera();
-</script>
+<section class="convite"><div class="faixa"><h2>Veja o Rumovi fazendo uma ligação</h2><div class="pede"><p>Conte o que sua empresa vende e quantas pessoas atendem. Mostramos o CRM com o seu jeito de vender.</p><a class="botao" href="demonstracao.html">Agendar demonstração</a></div></div></section>
+<footer class="rodape"><div class="faixa"><a href="index.html" aria-label="Rumovi, início"><img src="marca/logo-escuro.svg" alt="Rumovi" width="1259" height="308"></a>
+<ul><li><a href="ligacoes.html">Ligações</a></li><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="gestao.html">Gestão</a></li></ul><ul><li><a href="funcoes.html">Funções</a></li><li><a href="duvidas.html">Dúvidas</a></li><li><a href="demonstracao.html">Demonstração</a></li></ul><ul><li><a href="mailto:suporte@rumovi.com">suporte@rumovi.com</a></li><li><a href="privacidade.html">Privacidade</a></li></ul>
+<small>Os clientes, vendedores e valores mostrados neste site são inventados.</small></div></footer>
+<script src="crm.js"></script><script src="site.js"></script>
 </body>
 </html>
