@@ -14,16 +14,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--tinta:#0A2219;--noite:#071A14;--esm:#12694C;--folha:#2FA37A;--ouro:#E1B650;--ouro-txt:#7A5716;--suave:#4A5D54;--bruma:#EEF3F0;--linha:#CFDAD4;--verm:#B3352B;--fio:14px;--cx:50%}
+:root{--tinta:#0A2219;--noite:#071A14;--esm:#12694C;--folha:#2FA37A;--ouro:#E1B650;--ouro-txt:#7A5716;--suave:#4A5D54;--bruma:#EEF3F0;--linha:#CFDAD4;--verm:#B3352B;--fio:14px;--cx:50%;--borda:clamp(10px,1.7vw,28px)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{font:400 18px/1.5 "Albert Sans",system-ui,sans-serif;color:var(--tinta);background:var(--bruma);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,svg{display:block}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 ul{list-style:none;padding:0}
 :focus-visible{outline:3px solid var(--folha);outline-offset:3px;border-radius:6px}
-.faixa{width:min(1240px,100% - 56px);margin-inline:auto}
+.faixa{width:min(1180px,100% - clamp(48px,14vw,230px));margin-inline:auto}
 h1,h2,h3{font-weight:500;letter-spacing:-.038em;line-height:1;text-wrap:balance}
 h2{font-size:clamp(2.3rem,4.7vw,4.3rem)}
 .botao{display:inline-block;background:var(--tinta);color:#fff;font-weight:500;text-decoration:none;padding:17px 28px;border-radius:999px;transition:background .2s}
@@ -32,25 +32,69 @@ h2{font-size:clamp(2.3rem,4.7vw,4.3rem)}
 .tubo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 
 /* abertura */
-.topo{position:relative;min-height:max(660px,100svh);display:flex;flex-direction:column;overflow:clip}
-nav{display:flex;align-items:center;justify-content:space-between;padding-block:24px;position:relative;z-index:3}
+.barra-topo{position:sticky;top:0;z-index:20;background:var(--bruma)}
+nav{display:flex;align-items:center;justify-content:space-between;padding-block:15px}
 nav img{height:38px;width:auto}
 nav div{display:flex;gap:30px;align-items:center}
 nav div a{text-decoration:none;font-weight:500}
-nav div a:hover{text-decoration:underline;text-underline-offset:6px}
-.abre{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;padding-bottom:clamp(40px,8vh,90px);pointer-events:none}
-.abre>*{pointer-events:auto}
-h1{font-size:clamp(3.2rem,7.1vw,7rem);line-height:.92;letter-spacing:-.052em;max-width:7.6em;margin-left:-.04em}
-.abre p{font-size:clamp(1.1rem,1.5vw,1.3rem);max-width:33ch;margin:30px 0 32px;color:var(--suave)}
-.fone{position:absolute;right:max(-40px,calc(50% - 720px));bottom:0;width:min(48vw,82svh,760px);z-index:1;background:none;border:0;padding:0;transform-origin:76.1% 100%}
+nav .botao{padding:11px 20px}
+nav div a:not(.botao):hover{text-decoration:underline;text-underline-offset:6px}
+.topo{position:relative;padding-bottom:clamp(70px,8vw,120px)}
+.abre{position:relative;z-index:2;padding-top:clamp(20px,4.4vh,48px)}
+.diz{max-width:calc(100% - min(30vw,390px))}
+h1{font-size:clamp(2.9rem,5.1vw,4.75rem);line-height:.98;letter-spacing:-.048em;margin-left:-.04em}
+.diz p{font-size:clamp(1.1rem,1.45vw,1.28rem);max-width:42ch;margin:20px 0 24px;color:var(--suave)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.botao.claro{background:none;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #9DB3A9;display:inline-flex;align-items:center;gap:10px}.botao.claro:hover{background:#fff}
+.botao.claro svg{width:13px;height:13px;fill:var(--esm)}
+.tem{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:1rem;color:var(--suave)}.tem li{display:flex;gap:8px}.tem li::before{content:"✓";color:var(--esm);font-weight:600}
 .fone img{width:100%;height:auto;transform-origin:76.1% 100%;rotate:var(--g,0deg);transition:rotate .5s cubic-bezier(.2,.7,.2,1)}
+/* o telefone fica de pe sobre a janela, com o fio entrando nela */
+.cena{position:absolute;right:0;bottom:calc(100% - 4px);width:min(29vw,370px);z-index:1}
+.fone{display:block;width:100%;background:none;border:0;padding:0;transform-origin:76.1% 100%}
+.palco{position:relative;margin-top:clamp(84px,11vh,104px)}
+.etapas{position:absolute;bottom:calc(100% + 16px);left:0;display:flex;gap:6px;width:min(64%,740px)}
+.etapas button{flex:1;background:none;border:0;padding:0 0 2px;text-align:left;font-weight:500;color:#5B6F65;white-space:nowrap;transition:color .2s}
+.etapas button::before{content:"";display:block;height:4px;border-radius:4px;margin-bottom:9px;background:linear-gradient(90deg,var(--esm) 50%,#CBD9D2 50%) 100% 0/200% 100%}
+.etapas button:hover,.etapas button[aria-pressed=true]{color:var(--tinta)}
+.etapas button.foi::before{background-position:0 0}
+.etapas button.corre::before{animation:corre var(--dur,4.6s) linear both}
+@keyframes corre{to{background-position:0 0}}
+.viva{position:relative;z-index:2;border-radius:18px;overflow:hidden;background:#F4F5F7;box-shadow:0 50px 100px -40px rgba(6,43,31,.5),0 0 0 1px #CBD6D0}
+.viva .tela{height:640px}
+.viva .barra{font-size:16px}
+.qua{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;padding:18px 22px 0}
+.nums{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:12px}
+.nums>div{background:#fff;border:1px solid #EAEDF1;border-radius:12px;padding:11px 15px;font-size:12.5px;color:#64748B}
+.nums b{display:block;font-size:21px;line-height:27px;color:#101828;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.nums .br{height:6px;border-radius:6px;background:#EDF0F4;margin-top:6px;overflow:hidden}.nums .br i{display:block;height:100%;width:71%;border-radius:6px;background:linear-gradient(90deg,#C99A3B,#12694C);transition:width 1.2s cubic-bezier(.3,0,.1,1)}
+.trilho{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.coluna{background:#E9EDF3;border-radius:14px 14px 0 0;padding:10px;min-width:0}
+.coluna>b{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:3px 5px 11px}.coluna>b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}.coluna>b small{margin-left:auto;font-weight:500;font-size:12px;color:#64748B}
+.ca{background:#fff;border-radius:11px;padding:11px 12px;margin-bottom:9px;font-size:13px;line-height:1.45;box-shadow:0 1px 2px rgba(16,24,40,.08);position:relative}
+.ca b,.ca small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ca small{color:#64748B;font-size:12px}
+.ca span{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-weight:600}.ca span em{font-weight:500;font-size:11.5px;color:#64748B}
+.ca.dela{z-index:5;box-shadow:0 0 0 2px #B8903F,0 16px 30px -12px rgba(16,24,40,.4)}
+.ca.dela .q{display:flex;gap:9px;align-items:center}.ca.dela .q img{width:32px;height:32px;border-radius:50%}.ca.dela .q div{min-width:0}
+.ca.dela.ganhou{background:#E9F8EF;box-shadow:0 0 0 2px #15803D,0 16px 30px -12px rgba(16,24,40,.35)}
+.salta{position:absolute;z-index:30;right:20px;top:80px;animation:sobe2 .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sobe2{from{opacity:0;translate:0 34px;scale:.96}}
+.avs{display:flex;gap:12px;align-items:center;padding:14px 18px 14px 14px;background:#fff;border-radius:14px;box-shadow:0 24px 60px -12px rgba(16,24,40,.4),0 0 0 1px rgba(16,24,40,.06);font-size:13.5px;line-height:1.45}
+.avs img{width:44px;height:44px;border-radius:10px}.avs b,.avs small{display:block}.avs small{color:#64748B;font-size:12.5px}.avs .ok2{width:44px;height:44px;border-radius:50%;background:#15803D;color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700}
+.papo{width:330px;background:#F3EEE4;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -12px rgba(16,24,40,.45),0 0 0 1px rgba(16,24,40,.08);font-size:13.5px;line-height:1.45}
+.papo .pt{display:flex;gap:10px;align-items:center;background:#fff;padding:11px 14px}.papo .pt img{width:34px;height:34px;border-radius:50%}.papo .pt small{display:block;color:#15803D;font-size:12px}
+.papo .ms{display:flex;flex-direction:column;gap:7px;padding:14px;min-height:168px;justify-content:flex-end}
+.papo .ms p{margin:0;max-width:82%;padding:8px 11px;border-radius:3px 12px 12px 12px;background:#fff;animation:sobe2 .4s both;animation-delay:var(--d)}.papo .ms p.eu3{align-self:flex-end;border-radius:12px 3px 12px 12px;background:#F6E7C4}
+.viva .lig{position:absolute;animation:sobe2 .5s cubic-bezier(.2,.8,.2,1) both;width:262px;height:400px;bottom:auto;top:136px}
+.usa{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin-top:34px;max-width:calc(100% - 170px);font-weight:500;color:#3A5247}
+.usa li{display:flex;align-items:center;gap:9px}.usa svg{width:20px;height:20px;fill:none;stroke:var(--esm);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .entra{animation:desce 1.5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes desce{0%{translate:0 -104%;rotate:-7deg}55%{translate:0 0;rotate:3.4deg}76%{rotate:-1.6deg}90%{rotate:.6deg}100%{rotate:0deg}}
 .toca{animation:toca 1.1s linear both}
 @keyframes toca{0%,46%,54%,100%{rotate:0deg}6%,18%,30%,42%,60%,72%,84%,96%{rotate:.9deg}12%,24%,36%,66%,78%,90%{rotate:-.9deg}}
 
 /* demonstracao */
-.demo{position:relative;padding:clamp(70px,9vw,130px) 0 clamp(90px,11vw,160px)}
+.demo{position:relative;isolation:isolate;padding:clamp(70px,9vw,130px) 0 clamp(90px,11vw,160px)}
 .demo h2{max-width:11em;position:relative}
 .demo .sub{color:var(--suave);font-size:1.2rem;margin-top:20px;max-width:38ch;position:relative}
 .voz{display:flex;align-items:center;gap:4px;height:54px}
@@ -58,9 +102,68 @@ h1{font-size:clamp(3.2rem,7.1vw,7rem);line-height:.92;letter-spacing:-.052em;max
 .fala .voz i{animation:voz var(--t) ease-in-out infinite alternate}
 @keyframes voz{from{transform:scaleY(.1)}to{transform:scaleY(var(--a))}}
 
+/* o problema: quatro pedacos soltos que se arrumam ao aparecer */
+.solto{position:relative;margin-bottom:clamp(110px,13vw,190px)}
+.solto h2{max-width:12em}
+.pedacos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:64px}
+.pedaco{display:flex;flex-direction:column;gap:18px;transition:rotate 1.1s cubic-bezier(.2,.8,.2,1),translate 1.1s cubic-bezier(.2,.8,.2,1)}
+.pedaco:nth-child(1){rotate:-7deg;translate:14% 34px}.pedaco:nth-child(2){rotate:5deg;translate:-8% -26px}.pedaco:nth-child(3){rotate:-4deg;translate:9% 44px}.pedaco:nth-child(4){rotate:8deg;translate:-14% -10px}
+.visto .pedaco{rotate:0deg;translate:0 0}
+.pedaco p{font-size:1.05rem;line-height:1.35;color:var(--suave)}
+.pedaco>div{height:196px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 20px 44px -22px rgba(6,43,31,.42);font:400 13px/1.4 Inter,system-ui,sans-serif;color:#101828}
+.plan b{display:block;background:#1D6F42;color:#fff;padding:9px 12px;font-weight:500;font-size:12px}
+.plan table{border-collapse:collapse;width:100%;font-size:12px}.plan td{border:1px solid #DDE3E0;padding:6px 8px;white-space:nowrap}.plan td:first-child{background:#F2F5F3;color:#64748B;width:26px;text-align:center}
+.plan mark{background:#FFF2A8}
+.zap2{background:#F3EEE4!important;padding:14px;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.zap2 span{background:#fff;border-radius:3px 10px 10px 10px;padding:7px 10px;box-shadow:0 1px 1px rgba(0,0,0,.08)}.zap2 small{color:#8A7B5C;align-self:center;margin-top:auto;font-size:12px}
+.papel{background:repeating-linear-gradient(#FFF6CF 0 27px,#E6D9A3 27px 28px)!important;font:500 19px/28px "Albert Sans",sans-serif!important;padding:28px 16px 0}
+.papel s{opacity:.5}
+.perd{padding:16px;display:flex;flex-direction:column;justify-content:center;gap:12px}.perd span{display:flex;justify-content:space-between;gap:8px}.perd b{color:#C4321C;font-weight:600}.perd small{color:#64748B}
+.solto .fecho{margin-top:56px;font-size:clamp(1.4rem,2.2vw,2rem);letter-spacing:-.025em;font-weight:500;max-width:24em;line-height:1.2}
+
+/* pedacos de tela do CRM usados fora da demonstracao */
+.ui{background:#fff;color:#101828;border-radius:16px;box-shadow:0 26px 60px -28px rgba(6,43,31,.45),0 0 0 1px rgba(16,40,30,.07);font:400 14px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+.ui b{font-weight:600}.ui small{font-size:12.5px;color:#64748B}
+.ui .cb{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #E9ECF0}.ui .cb b{flex:1;font-size:15.5px}
+.ui .corpo2{padding:16px 18px 18px}
+.et{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:500;background:#E6F1FE;color:#175CD3;white-space:nowrap}
+.et.o{background:#F5EEE1;color:#7A5A1E}.et.v{background:#E3F6EA;color:#067647}.et.q{background:#FFF1E0;color:#B54708}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:#EFE3C8;color:#7A5A1E;font-weight:600;font-size:13px;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+.bt{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 15px;border-radius:10px;background:#8F6A24;color:#fff;font-weight:600;font-size:13px;white-space:nowrap}.bt.c{background:#fff;color:#101828;box-shadow:inset 0 0 0 1px #DDE2E8;font-weight:500}
+
+/* historia de uma venda: o fio desce pelo meio e entra em cada tela */
+.corda{position:relative;z-index:1;margin-inline:var(--borda);overflow:clip}
+.historia{background:#fff;border-radius:34px 34px 0 0;padding-block:clamp(90px,10vw,150px)}
+.historia h2{max-width:9em}
+.passo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(110px,11vw,160px);align-items:center;min-height:min(520px,66svh);position:relative}
+.historia h2+.passo{margin-top:30px}
+.passo:nth-of-type(even)>.conta{order:2}
+.conta time{color:var(--ouro-txt);font-weight:500;font-size:1.1rem}
+.conta h3{font-size:clamp(1.7rem,2.6vw,2.5rem);line-height:1.06;margin:10px 0 16px;max-width:12em}
+.conta p{color:var(--suave);font-size:1.12rem;max-width:34ch}
+.passo .ui{opacity:.25;translate:0 30px;transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1)}
+.passo.visto .ui{opacity:1;translate:0 0}
+.an{display:flex;gap:12px;align-items:center;background:#F3F7F5;border-radius:12px;padding:12px;margin-bottom:14px}
+.an img{width:64px;height:64px;border-radius:9px;object-fit:cover}
+.li2{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEF0F3}.li2>span:nth-child(2){flex:1;min-width:0}.li2 small{display:block}
+.li2.novo2{margin:0 -18px;padding-inline:18px;background:#FBF6EA;border-top:0}
+.rt li{display:flex;gap:11px;padding:10px 0;border-top:1px solid #EEF0F3}.rt li i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:#E3F6EA;color:#067647}.rt li i.n{background:#FBF1DB;color:#8A6A2E}.rt small{display:block}
+.sug{background:linear-gradient(#FBF7EE,#fff);border:1px solid #E3CFA2;border-radius:12px;padding:13px 15px;margin-bottom:8px}.sug small{color:#8A6A2E;font-weight:600}.sug b{display:block;margin-top:3px;font-size:15px}
+.kan{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;background:#F4F5F7}
+.kan>div{background:#E9EDF3;border-radius:12px;padding:10px;min-height:252px}.kan>div>b{display:flex;justify-content:space-between;font-size:13px;padding:2px 4px 10px}.kan>div>b small{font-weight:500}
+.kc{background:#fff;border-radius:10px;padding:11px 12px;margin-bottom:8px;box-shadow:0 1px 2px rgba(16,24,40,.08);font-size:13px}.kc b{display:block}.kc em{font-style:normal;font-weight:600;font-size:13px}
+.kc.anda{position:relative;z-index:2;box-shadow:0 14px 28px -10px rgba(16,24,40,.4);transition:translate 1s .9s cubic-bezier(.5,0,.2,1),rotate .5s .7s}
+.visto .kc.anda{translate:calc(100% + 32px) 0;rotate:0deg}
+.kan .vaga{height:82px;border-radius:10px;border:1.5px dashed #B9C3D0;margin-bottom:8px}
+.dia{display:grid;grid-template-columns:52px 1fr;gap:8px 12px;font-size:13px}.dia time{color:#64748B;padding-top:9px}.dia span{border-radius:9px;background:#F3F5F8;padding:9px 12px}.dia .ag{background:#FBF1DB;box-shadow:inset 3px 0 #B8903F}
+.lemb{display:flex;gap:12px;align-items:center;padding:14px 18px;background:#0A2219;color:#fff}.lemb span{flex:1}.lemb small{color:#B9CDC4;display:block}.lemb .bt{background:var(--ouro);color:#0A2219}
+.meta b.gr{font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.meta .br{height:12px;border-radius:9px;background:#EDF0F4;margin:14px 0 8px;overflow:hidden}.meta .br i{display:block;height:100%;width:71%;border-radius:9px;background:linear-gradient(90deg,#C99A3B,#12694C);transition:width 1.4s .5s cubic-bezier(.3,0,.1,1)}.visto .meta .br i{width:90%}
+.meta .du{display:flex;justify-content:space-between}
+
 /* paineis que empilham; o fio passa no mesmo x em todos, por isso nunca quebra */
-.pilha{position:relative}
-.painel{position:sticky;top:0;min-height:100svh;border-radius:34px 34px 0 0;display:flex;padding-block:clamp(64px,11svh,120px);overflow:clip}
+.pilha{position:relative;margin-inline:var(--borda)}
+.pilha::before{content:"";position:absolute;inset:0 0 auto;height:60px;background:#fff}
+.painel{position:sticky;top:var(--gruda,74px);min-height:calc(100svh - 74px);border-radius:34px 34px 0 0;display:flex;padding-block:clamp(48px,8svh,84px);overflow:clip}
 .painel .faixa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(110px,11vw,170px);align-items:stretch;position:relative;z-index:1}
 .painel .alvo{align-self:center}
 .painel{isolation:isolate}
@@ -83,129 +186,221 @@ h1{font-size:clamp(3.2rem,7.1vw,7rem);line-height:.92;letter-spacing:-.052em;max
 .visto .sinal{animation:sinal 1.5s cubic-bezier(.4,0,.4,1) both}
 @keyframes sinal{0%{stroke-dashoffset:46;opacity:1}88%{opacity:1}100%{stroke-dashoffset:var(--fim);opacity:0}}
 .p1{background:#F0DEA9}.p2{background:#CFE6DB}.p3{background:var(--noite);color:#fff}.p4{background:#fff}
-.toque{display:flex;align-items:center;gap:18px;background:#fff;border-radius:16px;padding:26px}
-.toque button{width:54px;height:54px;border-radius:50%;border:0;background:var(--esm);color:#fff;flex:none;display:grid;place-items:center}
-.toque button svg{width:20px;height:20px;fill:currentColor}
-.toque .voz{flex:1;color:var(--esm);justify-content:space-between}
+.toque{display:flex;align-items:center;gap:16px;padding:16px 18px;border-bottom:1px solid #E9ECF0}
+.toque button{width:46px;height:46px;border-radius:50%;border:0;background:#8F6A24;color:#fff;flex:none;display:grid;place-items:center}
+.toque button svg{width:17px;height:17px;fill:currentColor}
+.toque .voz{flex:1;min-width:0;overflow:hidden;gap:2px;height:40px;color:#B8903F;justify-content:space-between}
 .toque .voz i{width:3px;transform:scaleY(var(--a))}
-.toque time{font-variant-numeric:tabular-nums}
-.resumo{background:#fff;border-radius:16px;padding:26px 28px;margin-top:14px}
-.resumo h3{font-size:1.3rem;margin-bottom:12px;letter-spacing:-.02em}
-.resumo li{padding:15px 0;font-size:1.1rem;border-top:1px solid #E9DDB9;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.3,0,.2,1)}
+.toque time{font-variant-numeric:tabular-nums;font-size:13px;color:#64748B}
+.fala2{padding:8px 18px;border-bottom:1px solid #E9ECF0}
+.fala2 p{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:7px 8px;margin:0 -8px;border-radius:8px;transition:background .3s}.fala2 time{color:#64748B;font-size:12.5px;line-height:21px;font-variant-numeric:tabular-nums}.fala2 p.ag2{background:#FBF1DB}
+.resumo{padding:14px 18px 16px;background:linear-gradient(#FBF7EE,#fff)}
+.resumo h3{font:600 13px/1.4 Inter,sans-serif;color:#7A5A1E;letter-spacing:0;margin-bottom:6px}
+.resumo li{padding:5px 0;display:flex;gap:9px;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.3,0,.2,1)}.resumo li::before{content:"✓";color:#12694C;font-weight:700}
 .visto .resumo li{clip-path:inset(0)}
 .visto .resumo li:nth-child(2){transition-delay:.35s}.visto .resumo li:nth-child(3){transition-delay:.7s}
-.disca li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:24px 26px;font-size:1.1rem;border-radius:14px;background:rgba(255,255,255,.5);margin-bottom:8px;transition:background .3s,color .3s}
-.disca b{font-weight:500}
-.disca span{color:var(--suave);transition:color .3s}
-.disca li.ligando{background:#fff}
-.disca li.ligando span{color:var(--ouro-txt);font-weight:500}
-.disca li.atendeu{background:var(--esm);color:#fff}
-.disca li.atendeu span{color:#fff;font-weight:500}
-.time li{display:grid;grid-template-columns:1fr auto;gap:2px 18px;align-items:center;padding:22px 0;border-top:1px solid #24453A}
-.time li:last-child{border-bottom:1px solid #24453A}
-.time b{font-weight:500;font-size:1.5rem;letter-spacing:-.015em}
-.time small{grid-column:1;color:#A9C0B5;font-size:1rem;font-variant-numeric:tabular-nums}
-.time button{grid-column:2;grid-row:1/3;background:none;border:2px solid var(--ouro);color:var(--ouro);border-radius:999px;padding:8px 20px;font-weight:500;min-width:116px}
-.time button:hover,.time button[aria-pressed=true]{background:var(--ouro);color:var(--tinta)}
-.escuta{display:flex;align-items:center;gap:18px;min-height:54px;margin-top:20px;color:var(--ouro)}
-.escuta .voz{height:40px}
-.fila li{display:grid;grid-template-columns:1fr auto;gap:2px 18px;align-items:center;padding:22px 0;border-top:1px solid var(--linha);transition:opacity .25s,translate .25s}
+.conts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #E9ECF0}.conts div{padding:11px 8px 11px 18px;border-left:1px solid #E9ECF0}.conts div:first-child{border:0}.conts b{display:block;font-size:22px;line-height:28px;font-variant-numeric:tabular-nums}
+.disca{padding:8px 10px}
+.disca li{display:flex;align-items:center;gap:12px;padding:10px;border-radius:11px;transition:background .3s,color .3s}
+.disca li>b{flex:1}.disca li small{display:block;font-weight:400}
+.disca li>span:last-child{font-size:13px;color:#64748B;text-align:right}
+.disca li.ligando{background:#FBF1DB}.disca li.ligando>span:last-child{color:#7A5A1E;font-weight:600}
+.disca li.atendeu{background:#15803D;color:#fff}.disca li.atendeu small,.disca li.atendeu>span:last-child{color:#fff;font-weight:600}
+.roda2{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid #E9ECF0}
+.roda2 button{flex:none;white-space:nowrap;border:0;background:none;box-shadow:inset 0 0 0 1px #DDE2E8;border-radius:10px;height:36px;padding:0 14px;font-size:13px;font-weight:500}.roda2 button:hover{background:#F6F7F9}
+.sts{display:flex;gap:26px;padding:12px 18px;border-bottom:1px solid #E9ECF0}.sts b{display:block;font-size:21px;line-height:26px}.sts small{display:flex;align-items:center;gap:6px}.sts small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.time li{display:flex;align-items:center;gap:11px;padding:10px 18px;border-top:1px solid #EEF0F3}.time li:first-child{border:0}
+.time li>b{flex:1;white-space:nowrap}.time .pil2{display:flex;justify-content:space-between;gap:8px;width:152px;height:28px;align-items:center;padding:0 11px;border-radius:8px;background:var(--f);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.time .lg{width:52px;text-align:right;font-variant-numeric:tabular-nums}.time .lg small{display:block;font-size:11px;line-height:13px}
+.time button,.time .vz{width:72px;flex:none}.time button{height:34px;border-radius:9px;border:0;box-shadow:inset 0 0 0 1px #C9A45A;background:#fff;color:#7A5716;font-weight:600;font-size:13px}.time button:hover{background:#FBF1DB}.time button[aria-pressed=true]{background:#DC2626;box-shadow:none;color:#fff}
+.escuta{border-top:1px solid #E9ECF0;background:#FBFAF7;padding:14px 18px;min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.escuta .ln{display:flex;align-items:center;justify-content:space-between;gap:14px}.escuta .voz{height:26px;color:#B8903F;flex:1;overflow:hidden}.escuta .voz i{width:3px;flex:none}
+.mds{display:flex;padding:3px;border-radius:11px;background:#EEF0F3}.mds button{border:0;background:none;border-radius:9px;height:32px;padding:0 12px;font-size:13px;font-weight:500}.mds button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.16)}
+.fila li{display:flex;align-items:center;gap:13px;padding:14px 18px;border-top:1px solid #EEF0F3;transition:opacity .25s,translate .25s}
+.fila li>span:nth-child(2){flex:1;min-width:0}.fila small{display:block}
 .fila li.vai{opacity:0;translate:40px 0}
-.fila b{font-weight:500;font-size:1.4rem;letter-spacing:-.015em}
-.fila time{color:var(--ouro-txt);font-weight:500;margin-left:8px;white-space:nowrap}
-.fila small{grid-column:1;font-size:1rem;color:var(--suave)}
-.fila button{grid-column:2;grid-row:1/3;background:var(--ouro);border:0;border-radius:999px;font-weight:600;padding:10px 20px}
-.fila button:hover{background:#EDC566}
-.vazio{padding:40px 0;font-size:1.6rem;letter-spacing:-.02em}
-.vazio button{display:block;margin-top:14px;font-size:1rem;letter-spacing:0}
+.fila time{color:#B54708;font-weight:500;font-size:12.5px;margin-left:8px;white-space:nowrap}
+.fila button{background:#8F6A24;color:#fff;border:0;border-radius:10px;font-weight:600;font-size:13px;height:36px;padding:0 15px}
+.fila button:hover{background:#7A5716}
+.vazio{padding:56px 24px;text-align:center;font-size:17px}
+.vazio button{display:block;margin:14px auto 0;font-size:14px;padding:11px 20px;border:0}
+
+/* aplicativo */
+.app{padding-block:clamp(90px,10vw,150px)}
+.app .faixa,.duvidas .faixa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(110px,11vw,160px);align-items:center}
+.app p.txt{font-size:1.2rem;color:var(--suave);margin-top:24px;max-width:34ch}
+.app ul{margin-top:30px}.app .txt+ul li{padding:13px 0;border-top:1px solid var(--linha);font-weight:500}.app .txt+ul li:last-child{border-bottom:1px solid var(--linha)}
+.fones{display:flex;justify-content:center;margin-inline:-40px -60px}
+.ap{width:278px;height:590px;flex:none;border-radius:44px;background:#0B1512;padding:9px;box-shadow:0 40px 80px -30px rgba(6,43,31,.6),inset 0 0 0 1.5px #3A4A43}
+.ap+.ap{margin:58px 0 0 -26px}
+.ap>div{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff}
+.ap .mini{width:390px;height:858px;zoom:.6667}.ap .mini .tela{height:100%!important}
+.ap .hr{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;padding:9px 22px;font:600 12px/1 Inter,sans-serif;color:var(--h,#101828);pointer-events:none}
+.ap .hr::after{content:"";width:20px;height:10px;border-radius:3px;box-shadow:inset 0 0 0 1.5px currentColor,inset 14px 0 0 -2px currentColor;opacity:.85}
+.ap .hr::before{content:"";position:absolute;left:50%;top:8px;width:64px;height:17px;border-radius:9px;background:#000;translate:-50% 0}
+.ap .vd-t{padding-top:52px}.ap .wz-raiz{padding-top:42px}.ap .wz-conversa{border-radius:0}
+
+/* tudo o que vem junto */
+.tudo{background:#0B3B2C;color:#fff;border-radius:34px 34px 0 0;padding-block:clamp(90px,10vw,150px)}
+.tudo h2{max-width:9em}
+.tudo .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:64px}
+.tudo .cols>div:nth-child(2){margin-right:26px}.tudo .cols>div:nth-child(3){margin-left:26px}
+.tudo h3{font-size:1.45rem;color:#F0D48A;letter-spacing:-.02em;padding-bottom:18px}
+.tudo li{padding:13px 0;border-top:1px solid #23604A;font-size:1.04rem;line-height:1.35}
 
 /* duvidas e convite */
-.duvidas{background:#fff;position:relative;z-index:1;padding-block:clamp(80px,10vw,150px)}
-.duvidas .faixa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(110px,12vw,180px);position:relative}
+.duvidas{background:#fff;border-radius:34px 34px 0 0;margin-top:-34px;padding-block:clamp(90px,10vw,150px)}
+.duvidas .faixa{align-items:start}
+.come{counter-reset:c;margin-top:34px;padding:0;list-style:none}
+.come li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;gap:0 16px;padding:20px 0;border-top:1px solid var(--linha)}
+.come li::before{content:counter(c);grid-row:1/3;width:40px;height:40px;border-radius:50%;background:var(--ouro);display:grid;place-items:center;font-weight:600}
+.come b{font-weight:500;font-size:1.2rem;letter-spacing:-.015em}.come span{color:var(--suave)}
+.duvidas h2{font-size:clamp(2.1rem,3.6vw,3.3rem);margin-bottom:34px}.duvidas .come{margin-top:0}
 details{border-top:1px solid var(--linha)}details:last-child{border-bottom:1px solid var(--linha)}
 summary{padding:20px 0;font-weight:500;font-size:1.2rem;letter-spacing:-.015em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:1.6rem;line-height:1;font-weight:400;color:var(--esm)}
 details[open] summary::after{content:"–"}
 details p{color:var(--suave);padding:0 40px 24px 0;max-width:52ch}
-.convite{background:var(--ouro);position:relative;padding:clamp(150px,17vw,250px) 0 clamp(80px,9vw,130px);text-align:center}
+.convite{background:var(--ouro);border-radius:34px;margin-top:-34px;padding:clamp(150px,17vw,250px) 0 clamp(80px,9vw,130px);text-align:center}
 .convite h2{font-size:clamp(2.9rem,7.6vw,7rem);line-height:.94;letter-spacing:-.05em;max-width:9.5em;margin:46px auto 0}
 .convite p{font-size:1.2rem;margin:26px auto 0;max-width:42ch}
 .convite .botao{font-size:1.25rem;padding:22px 40px;position:relative;z-index:1}
-footer{background:var(--ouro)}
-footer .faixa{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-block:26px;border-top:1px solid #A67F26}
+footer .faixa{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-block:34px;color:var(--suave)}
 
-@media(max-height:690px){.painel{position:relative;min-height:0;margin-top:-34px;padding-bottom:118px}.painel:first-child{margin-top:0}}
+@media(max-height:760px) and (min-width:901px){h1{font-size:clamp(2.7rem,4.5vw,4rem)}.cena{width:min(24vw,300px)}.abre{padding-top:22px}.diz p{margin:16px 0 18px}.tem{margin-top:16px}.palco{margin-top:78px}}
+@media(max-height:760px){.painel{position:relative;top:auto;min-height:0;margin-top:-34px;padding-bottom:118px}.painel:first-child{margin-top:0}}
+@media(max-width:1180px) and (min-width:901px){.pedacos{gap:14px}.ap{zoom:.86}.time .lg{display:none}.conts div{padding-left:12px}.kan>div>b small{display:none}}
 @media(max-width:900px){
  :root{--fio:9px;--cx:21px}
- .faixa{width:calc(100% - 40px)}
- nav img{height:31px}nav div a:first-child{display:none}
- .topo{min-height:0}
- .abre{padding:22px 0 0;display:block}
- .abre p{margin:22px 0 26px}
- .fone{position:relative;right:auto;display:block;width:min(88vw,430px);margin:26px 0 0 auto}
- .demo .sub{max-width:13.5em}.demo h2{max-width:6.2em}
- .painel{position:relative;min-height:0;margin-top:-28px;padding:64px 0 96px;border-radius:26px 26px 0 0}
+ .faixa{width:calc(100% - 48px)}
+ nav img{height:30px}nav div a:not(.botao),nav .botao span{display:none}nav{padding-block:11px}
+ .abre{padding-top:22px}.diz{max-width:none}.diz p{margin:18px 0 22px}.tem{gap:6px 18px;font-size:.95rem;max-width:60%}.diz .acoes{flex-direction:column;align-items:flex-start}
+ .cena{width:min(36vw,180px);right:-6px;bottom:calc(100% - 3px)}
+ .palco{margin-top:34px}.etapas{position:static;width:auto;margin-bottom:0;padding:14px 0 12px;gap:5px}.etapas button{font-size:.92rem}
+ .viva{border-radius:16px}.viva .tela{width:100%;height:500px}.viva .lat,.viva .topo2{display:none}
+ .viva .barra{height:46px;padding:0 12px;font-size:13.5px}.viva .barra .selo,.viva .barra .l,.viva .barra .r,.viva .barra .so{display:none}
+ .qua{padding:12px 12px 0;gap:10px}.nums{grid-template-columns:1.35fr 1fr}.nums>div{padding:9px 12px}.nums>div:nth-child(n+3){display:none}.nums b{font-size:18px;line-height:24px}
+ .trilho{display:flex;gap:10px;transition:translate .8s cubic-bezier(.3,0,.1,1);translate:calc(var(--col,0)*-1*(64% + 10px)) 0}.coluna{flex:0 0 64%}
+ .salta,.viva .lig{right:12px;top:auto;bottom:12px}.papo{width:270px}.papo .ms{min-height:150px}.viva .lig{width:210px;height:330px}.viva .vd-b button{width:34px!important;height:34px!important}.viva .vd-b>div{gap:6px}.viva .vd-p{bottom:88px!important}
+ .usa{max-width:none;padding-right:44px;gap:12px 20px;font-size:.98rem;margin-top:26px}
+ .demo .sub{max-width:13.5em}.demo #tit{max-width:6.2em}
+ .solto{margin-bottom:90px}.pedacos{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:44px}.pedaco>div{height:168px}.pedaco p{font-size:.98rem}.papel{font-size:16px!important}.solto .fecho{margin-top:40px}
+ .painel{position:relative;top:auto;min-height:0;margin-top:-28px;padding:64px 0 96px;border-radius:26px 26px 0 0}
  .painel:first-child{margin-top:0}
  .peca{left:auto;height:auto;translate:none;margin:30px 0 0}.rolo,.disco{width:230px}.head{width:210px}.sino{width:170px}
  .painel .alvo{align-self:auto}
- .painel .faixa,.duvidas .faixa{grid-template-columns:minmax(0,1fr);gap:34px;width:auto;margin:0 20px 0 48px}
- .toque{gap:12px;padding:14px}.toque .voz i:nth-child(3n){display:none}
- .disca li{padding:14px 16px;font-size:1rem}
- .fila b,.time b{font-size:1.1rem}.fila time{display:block;margin:0}
- .resumo{padding:20px}
+ .painel .faixa,.duvidas .faixa,.app .faixa,.historia .faixa,.tudo .faixa{width:auto;margin:0 22px 0 44px}
+ .painel .faixa,.duvidas .faixa,.app .faixa{grid-template-columns:minmax(0,1fr);gap:34px}
+ .corda{border-radius:26px 26px 0 0}.historia,.app,.tudo,.duvidas{padding-block:72px 96px}
+ .passo{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0;margin-top:64px}.passo:nth-of-type(even)>.conta{order:0}
+ .kan{padding:10px;gap:8px}.kan>div{padding:8px}.visto .kc.anda{translate:calc(100% + 24px) 0}.kc{padding:10px 9px}
+ .fones{margin:10px -14px 0 -22px;zoom:.78}.ap+.ap{margin-left:-74px}
+ .tudo .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px;margin-top:40px}.tudo .cols>div{margin:0!important}.tudo li{font-size:.98rem}
+ .conts b{font-size:19px}.conts div{padding-left:12px}.conts small{font-size:11.5px}.time .lg{display:none}.time li{padding-inline:12px;gap:9px}.time .av{display:none}.time .pil2{width:124px;padding:0 8px;font-size:12px}.time button,.time .vz{width:64px}
+ .sts{gap:14px;padding-inline:12px}.escuta .ln{flex-wrap:wrap}.mds button{padding:0 9px}
+ .toque{gap:12px;padding:14px}.toque .voz{gap:2px;min-width:0}.toque .voz i:nth-child(3n){display:none}.kan .vaga{height:101px}.kan>div>b small{display:none}.disca .av,.fila .av{display:none}.fila time{display:block;margin:0}.fila li{padding-inline:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="crm.css">
 </head>
 <body>
+<div class="barra-topo"><nav class="faixa"><a href="./" aria-label="Rumovi, início"><img src="marca/logo-claro.svg" alt="Rumovi" width="1259" height="308"></a><div><a href="#demo">Ver funcionando</a><a href="#funcoes">Funções</a><a href="#duvidas">Dúvidas</a><a class="botao" href="#convite">Agendar<span> demonstração</span></a></div></nav></div>
 <header class="topo" id="topo">
- <nav class="faixa"><a href="./" aria-label="Rumovi, início"><img src="marca/logo-claro.svg" alt="Rumovi" width="1259" height="308"></a><div><a href="#demo">Ver funcionando</a><a href="#convite">Agendar demonstração</a></div></nav>
+ <svg class="tubo" id="fioTopo" aria-hidden="true"></svg>
  <div class="faixa abre">
-  <h1>Ligue, converse e venda na mesma tela.</h1>
-  <p>O Rumovi é o CRM com WhatsApp, chamada de vídeo e telefone dentro da ficha do cliente.</p>
-  <div><a class="botao" href="#convite">Agendar demonstração</a></div>
+  <div class="diz"><h1>Ligue, converse e venda na mesma tela</h1>
+   <p>O Rumovi é o CRM com WhatsApp, chamada de vídeo e telefone dentro da ficha do cliente.</p>
+   <div class="acoes"><a class="botao" href="#convite">Agendar demonstração</a><a class="botao claro" href="#demo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.500l14 8.500-14 8.500z"/></svg>Ver funcionando</a></div>
+   <ul class="tem"><li>Ligação gravada</li><li>Resumo por IA</li><li>Discador automático</li></ul></div>
+  <div class="palco" id="palco">
+   <div class="cena" id="cena"><button class="fone" id="fone" type="button" aria-label="Tocar o telefone"><img src="marca/telefone.webp" width="1248" height="1440" alt=""></button></div>
+   <div class="etapas" id="etapas" role="group" aria-label="Etapas de uma venda"><button type="button">Anúncio</button><button type="button">Conversa</button><button type="button">Ligação</button><button type="button">Venda</button></div>
+   <div class="viva" id="viva" role="img" aria-label="Tela do Rumovi: um cliente chega do anúncio, conversa pelo WhatsApp, atende uma chamada de vídeo e vira venda"></div>
+  </div>
+  <ul class="usa" aria-label="Com o que o Rumovi trabalha">
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 19z"/></svg>WhatsApp</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.500l1.700 4.300-2.200 1.400a11 11 0 0 0 6.300 6.300l1.400-2.200L20 15.500V19a1.500 1.500 0 0 1-1.600 1.500A16.500 16.500 0 0 1 3.500 5.600 1.500 1.500 0 0 1 5 4z"/></svg>Telefone</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4V6L7 10zM18.500 9.500a4 4 0 0 1 0 5"/></svg>Anúncios</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M3.500 10h17M3.500 15h17M10 4.500v15"/></svg>Planilhas</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg>Android e iPhone</li>
+  </ul>
  </div>
- <button class="fone" id="fone" type="button" aria-label="Tocar o telefone"><img src="marca/telefone.webp" width="1248" height="1440" alt=""></button>
 </header>
 <main>
 <section class="demo" id="demo">
  <svg class="tubo" id="fioDemo" aria-hidden="true"></svg>
  <div class="faixa">
-  <h2>Escolha como falar com o cliente</h2>
+  <div class="solto" id="solto"><h2>A venda se perde entre um aplicativo e outro</h2>
+   <div class="pedacos">
+    <div class="pedaco"><div class="plan"><b>clientes_FINAL_v3.xlsx</b><table><tr><td>1</td><td>Nome</td><td>Situação</td></tr><tr><td>2</td><td>Renata A.</td><td><mark>ligar???</mark></td></tr><tr><td>3</td><td>Marcos T.</td><td>ver c/ Caio</td></tr><tr><td>4</td><td>Renata Az.</td><td>repetida?</td></tr><tr><td>5</td><td>Paulo</td><td></td></tr></table></div><p>A planilha que só uma pessoa entende.</p></div>
+    <div class="pedaco"><div class="zap2"><span>Oi, bom dia!</span><span>Conseguiu ver o valor?</span><span>Alguém pode me responder?</span><small>Há 2 dias, no celular do vendedor</small></div><p>A conversa que só o vendedor vê.</p></div>
+    <div class="pedaco"><div class="papel"><s>Sandra, proposta</s><br>Marcos, ligar 15h<br>(ou era 14h?)<br>Renata: granito!!</div><p>O retorno anotado no papel.</p></div>
+    <div class="pedaco"><div class="perd"><span><b>Renata (3)</b><small>Ontem</small></span><span><b>Paulo Ribas</b><small>Ontem</small></span><span><b>Número novo</b><small>Segunda</small></span><small>Nenhuma gravação</small></div><p>A ligação que ninguém sabe como terminou.</p></div>
+   </div>
+   <p class="fecho">No Rumovi, conversa, ligação, retorno e histórico ficam na ficha do cliente.</p></div>
+  <h2 id="tit">Escolha como falar com o cliente</h2>
   <p class="sub">Esta é a tela do Rumovi. Ligue, desligue, mande mensagem: aqui você pode mexer à vontade.</p>
   <div class="modos" id="modos" role="group" aria-label="Como falar com a cliente"><button type="button" data-m="whats">WhatsApp</button><button type="button" data-m="video">Vídeo</button><button type="button" data-m="fone">Telefone</button><button type="button" data-m="texto">Mensagem</button></div>
   <div class="janela" id="janela"></div>
  </div>
 </section>
 
+<section class="corda historia" id="historia"><svg class="tubo" aria-hidden="true"></svg><div class="faixa">
+ <h2>Uma venda, do anúncio ao fechamento</h2>
+ <article class="passo"><div class="conta"><time>Segunda, 09:12</time><h3>O anúncio vira cliente</h3><p>Renata clicou no anúncio e mandou mensagem. A ficha dela já nasce com o nome, o telefone e o interesse.</p></div>
+  <div class="ui alvo"><div class="cb"><b>Clientes</b><span class="et v">1 novo</span></div><div class="corpo2"><div class="an"><img src="marca/renata-foto.webp" alt=""><span><small>Veio do anúncio “Cozinha planejada”</small><br>“Olá! Queria um orçamento.”</span></div><div class="li2 novo2"><span class="av">RA</span><span><b>Renata Azevedo</b><small>Londrina · Cozinha planejada</small></span><span class="et">Novo</span></div><div class="li2"><span class="av">MT</span><span><b>Marcos Teixeira</b><small>Maringá · Escritório</small></span><span class="et o">Em contato</span></div><div class="li2"><span class="av">CV</span><span><b>Clínica Vida Nova</b><small>Londrina · Recepção</small></span><span class="et q">Orçamento</span></div></div></div></article>
+ <article class="passo"><div class="conta"><time>Segunda, 09:20</time><h3>O vendedor sabe o que perguntar</h3><p>O roteiro mostra o que já foi respondido e sugere a próxima pergunta. A IA preenche com o que ouviu na ligação.</p></div>
+  <div class="ui alvo"><div class="cb"><b>Roteiro IA</b><span class="et o">3 de 4</span></div><div class="corpo2"><div class="sug"><small>Pergunta sugerida agora</small><b>“Para quando você precisa da cozinha pronta?”</b></div><ul class="rt"><li><i>✓</i><span><b>O que procura</b><small>Cozinha planejada com tampo de granito</small></span></li><li><i>✓</i><span><b>Quem decide</b><small>Ela e o marido</small></span></li><li><i>✓</i><span><b>Faixa de valor</b><small>Até R$ 20 mil</small></span></li><li><i class="n">?</i><span><b>Prazo</b><small>Sem resposta registrada</small></span></li></ul></div></div></article>
+ <article class="passo"><div class="conta"><time>Quarta, 16:20</time><h3>A negociação anda no funil</h3><p>Terminou a ligação, o vendedor escolhe a etapa ali mesmo. O gestor vê o que avançou sem precisar perguntar.</p></div>
+  <div class="ui alvo"><div class="kan"><div><b>Em negociação<small>R$ 49.300</small></b><div class="kc anda"><b>Renata Azevedo</b><small>Cozinha planejada</small><br><em>R$ 18.400</em></div><div class="kc"><b>Marcos Teixeira</b><small>Escritório</small><br><em>R$ 30.900</em></div></div><div><b>Proposta aceita<small>R$ 12.700</small></b><div class="vaga"></div><div class="kc"><b>Sandra Melo</b><small>Sala</small><br><em>R$ 12.700</em></div></div></div></div></article>
+ <article class="passo"><div class="conta"><time>Sexta, 10:00</time><h3>O retorno avisa na hora</h3><p>Combinou de ligar sexta às dez? O lembrete aparece na tela e no celular, com o botão de ligar.</p></div>
+  <div class="ui alvo"><div class="lemb"><span><b>Ligar para Renata Azevedo</b><small>Agora, 10:00. Fechar o valor com granito.</small></span><span class="bt" style="flex:none">Ligar agora</span></div><div class="cb"><b>Agenda de sexta</b><small>4 retornos</small></div><div class="corpo2 dia"><time>09:00</time><span>Clínica Vida Nova, enviar contrato</span><time>10:00</time><span class="ag"><b>Renata Azevedo</b>, fechar o valor</span><time>14:00</time><span>Paulo Ribas, tirar dúvida do prazo</span><time>15:00</time><span>Marcos Teixeira, segunda ligação</span></div></div></article>
+ <article class="passo"><div class="conta"><time>Sexta, 10:18</time><h3>Fechou, a meta já mostra</h3><p>A venda entra na meta do mês e no ranking da equipe. Ninguém precisa montar relatório.</p></div>
+  <div class="ui alvo"><div class="cb"><b>Meta do mês</b><span class="et v">+ R$ 18.400</span></div><div class="corpo2 meta"><b class="gr">R$ 89.600</b><div class="br"><i></i></div><div class="du"><small>90% de R$ 100.000</small><small>Faltam R$ 10.400</small></div><div style="margin-top:14px"><div class="li2"><span class="av"><img src="marca/julia-foto.webp" alt=""></span><span><b>Júlia</b><small>5 vendas</small></span><b>R$ 41.900</b></div><div class="li2"><span class="av">CM</span><span><b>Caio</b><small>3 vendas</small></span><b>R$ 28.300</b></div><div class="li2"><span class="av">BS</span><span><b>Bruna</b><small>2 vendas</small></span><b>R$ 19.400</b></div></div></div></div></article>
+</div></section>
+
 <div class="pilha">
 <section class="painel p1"><svg class="tubo" aria-hidden="true"></svg><div class="faixa">
  <div><h2>Desligou, já está anotado</h2><p class="txt">A ligação vai para o histórico do cliente com a gravação e um resumo. Se outro vendedor assumir, ele sabe o que foi combinado.</p><div class="peca rolo" id="rolo"><img loading="lazy" src="marca/carretel.webp" width="1000" height="1000" alt=""></div></div>
- <div class="alvo"><div class="toque" id="toque"><button type="button" aria-label="Tocar gravação de exemplo, sem som"><svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg></button><div class="voz" data-n="38"></div><time>4:12</time></div>
- <div class="resumo"><h3>Resumo da ligação</h3><ul><li>Gostou do projeto e quer o tampo de granito.</li><li>Achou o prazo longo. Precisa da cozinha até março.</li><li>Combinado: Júlia manda o novo prazo hoje às 15h.</li></ul></div></div>
+ <div class="ui alvo"><div class="cb"><b>Ligação com Renata Azevedo</b><small>Hoje, 10:02</small></div><div class="toque" id="toque"><button type="button" aria-label="Tocar gravação de exemplo, sem som"><svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg></button><div class="voz" data-n="44"></div><time>4:12</time></div>
+ <div class="fala2" id="fala2"><p><time>0:08</time><span><b>Renata</b> Gostei do projeto, só faltou o granito.</span></p><p><time>0:41</time><span><b>Júlia</b> Com o granito fica em 18 mil e 400.</span></p><p><time>1:26</time><span><b>Renata</b> E o prazo? Preciso dela até março.</span></p><p><time>2:03</time><span><b>Júlia</b> Confirmo com a fábrica e te ligo às 15h.</span></p></div>
+ <div class="resumo"><h3>Resumo da IA</h3><ul><li>Gostou do projeto e quer o tampo de granito.</li><li>Achou o prazo longo. Precisa da cozinha até março.</li><li>Combinado: Júlia confirma o prazo hoje às 15h.</li></ul></div></div>
 </div></section>
 
 <section class="painel p2"><svg class="tubo" aria-hidden="true"></svg><div class="faixa">
  <div><h2>Seu vendedor fala. <span class="junto">O Rumovi disca.</span></h2><p class="txt">Escolha a lista de clientes. O sistema liga, tenta de novo quem não atendeu e passa para o vendedor quando alguém atende.</p><div class="peca disco" id="disco"><img loading="lazy" src="marca/disco-base.webp" width="1000" height="1000" alt=""><img loading="lazy" src="marca/disco-roda.webp" width="1000" height="1000" alt=""></div></div>
- <ul class="disca alvo" id="disca"></ul>
+ <div class="ui alvo"><div class="cb"><b>Campanha Orçamentos de dezembro</b><span class="et v">Ligando</span></div><div class="conts"><div><b id="cD">128</b><small>Discadas</small></div><div><b id="cA">46</b><small>Atendidas</small></div><div><b id="cC">37</b><small>Caixa postal</small></div><div><b>212</b><small>Na fila</small></div></div><ul class="disca" id="disca"></ul><div class="roda2"><small>3 vendedores nesta campanha</small><button type="button" id="denovo">Ver de novo</button></div></div>
 </div></section>
 
 <section class="painel p3"><svg class="tubo" aria-hidden="true"></svg><div class="faixa">
  <div><h2>Acompanhe a equipe sem interromper ninguém</h2><p class="txt">Veja quem está em ligação agora, ouça ao vivo as chamadas por telefone e saiba quanto falta para a meta do mês.</p><div class="peca head" id="head"><img loading="lazy" src="marca/fone.webp" width="794" height="805" alt=""></div></div>
- <div class="alvo"><ul class="time" id="time"></ul><div class="escuta" id="escuta" aria-live="polite"><span>Escolha uma ligação para ouvir.</span></div></div>
+ <div class="ui alvo"><div class="cb"><b>Vendedores</b><small>Agora</small></div><div class="sts"><div><b>2</b><small style="--c:#15803D">Falando</small></div><div><b>1</b><small style="--c:#B8903F">Esperando</small></div><div><b>1</b><small style="--c:#EAB308">Intervalo</small></div></div><ul class="time" id="time"></ul><div class="escuta" id="escuta" aria-live="polite"><span>Clique em Ouvir para acompanhar uma ligação.</span></div></div>
 </div></section>
 
 <section class="painel p4"><svg class="tubo" aria-hidden="true"></svg><div class="faixa">
  <div><h2>Cliente nenhum fica para trás</h2><p class="txt">Quem está esperando resposta aparece primeiro. O retorno combinado avisa na hora certa.</p><div class="peca sino" id="sino"><img loading="lazy" src="marca/sino.webp" width="760" height="837" alt=""></div></div>
- <div class="alvo" id="espera"></div>
+ <div class="ui alvo"><div class="cb"><b>Esperando resposta</b><small>Mais antigos primeiro</small></div><div id="espera"></div></div>
 </div></section>
 </div>
 
-<section class="duvidas"><svg class="tubo" aria-hidden="true"></svg><div class="faixa">
- <h2>Antes de marcar a conversa</h2>
- <div>
+<section class="corda app" id="app"><svg class="tubo" aria-hidden="true"></svg><div class="faixa">
+ <div><h2>O vendedor sai, o CRM vai junto</h2><p class="txt">No aplicativo ele atende, liga, responde e consulta a ficha. É a mesma conversa e o mesmo histórico do computador.</p><ul><li>Chamada de voz e de vídeo</li><li>Aviso de ligação, mensagem e retorno</li><li>Android e iPhone</li></ul></div>
+ <div class="fones" aria-hidden="true" inert><div class="ap" style="--h:#fff"><div><div class="hr">10:04</div><div class="mini" id="ap1"></div></div></div><div class="ap"><div><div class="hr">10:04</div><div class="mini" id="ap2"></div></div></div></div>
+</div></section>
+
+<section class="corda tudo" id="funcoes"><svg class="tubo" aria-hidden="true"></svg><div class="faixa">
+ <h2>Tudo isso vem no Rumovi</h2>
+ <div class="cols">
+  <div><h3>Falar</h3><ul><li>Voz e vídeo pelo WhatsApp</li><li>Ligação por telefone</li><li>Discador automático</li><li>WhatsApp da equipe numa página</li><li>Áudio transcrito em texto</li><li>Mensagem traduzida</li></ul></div>
+  <div><h3>Vender</h3><ul><li>Ficha completa do cliente</li><li>Etapas do funil</li><li>Roteiro de perguntas com IA</li><li>Resumo de cada ligação</li><li>Documentos do cliente</li><li>Catálogo de produtos</li></ul></div>
+  <div><h3>Organizar</h3><ul><li>Agenda e lembretes</li><li>Cliente que chega do anúncio</li><li>Importação por planilha</li><li>Aviso de cliente repetido</li><li>Etiquetas nas conversas</li><li>Troca de vendedor sem perder histórico</li></ul></div>
+  <div><h3>Acompanhar</h3><ul><li>Meta do mês</li><li>Ranking da equipe</li><li>Quem está em ligação agora</li><li>Ouvir ao vivo e orientar</li><li>Relatórios de vendas</li><li>Permissões por cargo</li></ul></div>
+ </div></div></section>
+
+<section class="corda duvidas" id="duvidas"><svg class="tubo" aria-hidden="true"></svg><div class="faixa">
+ <div><h2>Como começa</h2><ol class="come"><li><b>Demonstração</b><span>Mostramos o CRM com o seu jeito de vender.</span></li><li><b>Preparação</b><span>Seus clientes entram por planilha e o WhatsApp é conectado.</span></li><li><b>Equipe ligando</b><span>Cada vendedor aprende pelos tutoriais dentro do próprio CRM.</span></li></ol></div>
+ <div><h2>Dúvidas</h2>
   <details><summary>Preciso trocar meu número de WhatsApp?</summary><p>Não. Você conecta o número que já usa, lendo um QR Code.</p></details>
   <details><summary>É a conexão oficial da Meta?</summary><p>Não. Ela funciona como o WhatsApp Web, e existe risco de o WhatsApp bloquear o número. Na demonstração explicamos como reduzir esse risco.</p></details>
   <details><summary>Funciona no celular?</summary><p>Sim. O vendedor atende, liga e consulta a ficha pelo aplicativo.</p></details>
@@ -215,7 +410,7 @@ footer .faixa{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-bet
  </div>
 </div></section>
 
-<section class="convite" id="convite"><svg class="tubo" id="fioFim" aria-hidden="true"></svg><div class="faixa">
+<section class="corda convite" id="convite"><svg class="tubo" id="fioFim" aria-hidden="true"></svg><div class="faixa">
  <a class="botao" id="plugue" href="mailto:suporte@rumovi.com?subject=Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20Rumovi&body=O%20que%20minha%20empresa%20vende%3A%0AQuantas%20pessoas%20atendem%3A%0AMelhor%20hor%C3%A1rio%3A">Agendar demonstração</a>
  <h2>Veja o Rumovi fazendo uma ligação</h2>
  <p>Escreva para suporte@rumovi.com dizendo o que sua empresa vende e quantas pessoas atendem.</p>
@@ -232,25 +427,31 @@ $$(".voz[data-n]").forEach(v=>v.innerHTML=barras(+v.dataset.n));
 /* ---- fio: mesma luz do 3D, em tres tracos sobrepostos ---- */
 const tubo=(svg,d,w)=>svg.innerHTML=[["#0B4A35",1,0],["#11603F",.8,0],["#1A7C56",.5,-.08],["#3C9F78",.2,-.14],["#8FD6B6",.07,-.16]].map(([c,k,x])=>`<path d="${d}" stroke="${c}" stroke-width="${w*k}" transform="translate(${w*x} ${w*x*.6})"/>`).join("");
 function fios(){
- const f=$("#fone"),r=f.getBoundingClientRect(),grosso=f.offsetWidth*.02564,demo=$("#demo"),o=demo.getBoundingClientRect(),j=$("#janela").getBoundingClientRect();
- const x=f.offsetLeft+f.offsetWidth*.761;
- tubo($("#fioDemo"),`M${x} -2V${j.top-o.top+4}`,grosso);
+ const f=$("#fone"),r=f.getBoundingClientRect(),grosso=f.offsetWidth*.02564,cena=$("#cena"),demo=$("#demo"),o=demo.getBoundingClientRect(),j=$("#janela").getBoundingClientRect();
+ const T=$("#topo").getBoundingClientRect(),vi=$("#viva").getBoundingClientRect(),x=cena.getBoundingClientRect().left+f.offsetWidth*.761;
+ tubo($("#fioTopo"),`M${x} ${vi.bottom-T.top-30}V${T.height+2}`,grosso);
  const estreito=innerWidth<=900,w=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fio")),L=document.documentElement.clientWidth,cx=estreito?21:L/2;
+ const beira=L-j.right,rx=Math.min(L-grosso*.75-2,j.right+Math.min(44,beira/2)),k=Math.min(40,(rx-x)/2),k2=Math.min(40,rx-j.right),y2=j.top-o.top+Math.min(150,j.height/4);
+ tubo($("#fioDemo"),`M${x} -2V${56-k}Q${x} 56 ${x+k} 56H${rx-k}Q${rx} 56 ${rx} ${56+k}V${y2-k2}Q${rx} ${y2} ${rx-k2} ${y2}H${j.right-4}`,grosso);
  // saida da janela ate o primeiro painel
  $("#fioDemo").insertAdjacentHTML("beforeend",(()=>{const t=document.createElementNS("http://www.w3.org/2000/svg","svg");tubo(t,`M${cx} ${j.bottom-o.top-4}V${o.height+40}`,w);return t.innerHTML})());
- $$(".painel,.duvidas").forEach(p=>{
-  const b=p.getBoundingClientRect(),a=$(".alvo",p),H=p.offsetHeight;let d=`M${cx} -2V${H+2}`,s="",px,py;
-  if(a&&!estreito){const q=a.getBoundingClientRect(),y=q.top-b.top+Math.min(70,q.height/4),k=34;px=q.left-b.left-(p.matches(".p3,.p4")?26:-4);s=`V${y-k}Q${cx} ${y} ${cx+k} ${y}H${px}`;d+=`M${cx} ${y-k*2}`+s;py=y}
-  const v=$(".tubo",p);tubo(v,d,w);
-  if(s){const n=Math.round(py+px-cx);v.insertAdjacentHTML("beforeend",`<circle cx="${px}" cy="${py}" r="${w*.95}" fill="#E1B650"/><circle cx="${px}" cy="${py}" r="${w*.36}" fill="#0A2219"/><path class="sinal" style="--fim:${-n}px" d="M${cx} 0${s}" stroke-width="${w*.42}"/>`)}});
- const c=$("#convite").getBoundingClientRect(),b=$("#plugue").getBoundingClientRect(),y=b.top-c.top,m=L/2;
- tubo($("#fioFim"),estreito?`M${cx} -2V${y-92}Q${cx} ${y-58} ${cx+34} ${y-58}H${m-34}Q${m} ${y-58} ${m} ${y-24}V${y+4}`:`M${cx} -2V${y+4}`,w);
+ // cada secao desenha o seu pedaco; o x e sempre o meio da pagina, descontada a margem da secao
+ $$(".painel,.corda:not(.convite)").forEach(p=>{
+  const b=p.getBoundingClientRect(),as=estreito?[]:$$(".alvo",p),H=p.offsetHeight,X=cx-b.left,k=34,v=$(".tubo",p);let d=`M${X} -2V${H+2}`,nos="";
+  as.forEach(a=>{const q=a.getBoundingClientRect(),solta=a.closest(".passo:not(.visto)")?30:0,y=q.top-b.top-solta+Math.min(70,q.height/4),lado=q.left>cx?1:-1,px=(lado>0?q.left:q.right)-b.left-lado*4,s=`V${y-k}Q${X} ${y} ${X+k*lado} ${y}H${px}`;d+=`M${X} ${y-k*2}`+s;
+   nos+=`<circle cx="${px}" cy="${y}" r="${w*.95}" fill="#E1B650"/><circle cx="${px}" cy="${y}" r="${w*.36}" fill="#0A2219"/>`;
+   if(as.length===1)nos+=`<path class="sinal" style="--fim:${-Math.round(y+px-X)}px" d="M${X} 0${s}" stroke-width="${w*.42}"/>`});
+  tubo(v,d,w);v.insertAdjacentHTML("beforeend",nos)});
+ const c=$("#convite").getBoundingClientRect(),b=$("#plugue").getBoundingClientRect(),y=b.top-c.top,m=L/2-c.left,X=cx-c.left;
+ tubo($("#fioFim"),estreito?`M${X} -2V${y-92}Q${X} ${y-58} ${X+34} ${y-58}H${m-34}Q${m} ${y-58} ${m} ${y-24}V${y+4}`:`M${X} -2V${y+4}`,w);
 }
 new ResizeObserver(fios).observe(document.body);document.fonts?.ready.then(fios);$("#fone img").addEventListener("load",fios);
 const fone=$("#fone");const tocar=()=>{if(calmo)return;fone.classList.remove("toca","entra");void fone.offsetWidth;fone.classList.add("toca")};
-fone.onclick=tocar;if(!calmo){fone.classList.add("entra");fone.addEventListener("animationend",e=>{if(e.animationName==="desce")tocar()});
+fone.onclick=tocar;if(!calmo){fone.classList.add("entra");fone.addEventListener("animationend",e=>{if(e.animationName==="desce")fone.classList.remove("entra")});
  $("#topo").addEventListener("pointermove",e=>{if(e.pointerType==="mouse")fone.style.setProperty("--g",((e.clientX/innerWidth-.5)*3.4).toFixed(2)+"deg")})}
 // as pecas 3D sobem um pouco mais devagar que o painel
+// painel mais alto que a tela gruda pelo pe, para nada ficar escondido atras do proximo
+const gruda=()=>$$(".painel").forEach(p=>p.style.setProperty("--gruda",Math.min(74,innerHeight-p.offsetHeight)+"px"));addEventListener("resize",gruda);new ResizeObserver(gruda).observe($(".pilha"));
 const pecas=$$(".peca");let marcado=false;const sobe=()=>{marcado=false;if(innerWidth<=900||calmo)return;pecas.forEach(p=>{const r=p.closest(".painel").getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)p.style.setProperty("--sobe",Math.max(0,r.top*.28).toFixed(1)+"px")})};
 addEventListener("scroll",()=>{if(!marcado){marcado=true;requestAnimationFrame(sobe)}},{passive:true});
 let giro=0,girando=0,quadro=0;const rolo=$("#rolo"),gira=()=>{giro+=girando;rolo.style.setProperty("--r",giro+"deg");quadro=girando?requestAnimationFrame(gira):0};
@@ -258,30 +459,61 @@ let giro=0,girando=0,quadro=0;const rolo=$("#rolo"),gira=()=>{giro+=girando;rolo
 /* ---- demonstracao (crm.js) ---- */
 const demo=demoCRM($("#janela"),$$("#modos button"),{calmo});
 
+/* ---- abertura: a mesma moldura do CRM, com a venda andando sozinha ---- */
+const viva=$("#viva"),RENATA='<div class="q"><img src="marca/renata-foto.webp" alt=""><div><b>Renata Azevedo</b><small>Cozinha planejada</small></div></div><span>R$ 18.400<em>agora</em></span>';
+viva.innerHTML=`<div class="tela" inert><div class="barra falando" hidden><div class="l"></div><div><span class="desl">${$("#janela .fim, #janela .desl")?.innerHTML||""}</span><span class="selo zap">WhatsApp</span><span class="txt2">Falando<span class="so"> com Renata Azevedo</span> (<span class="rel">00:00</span>)</span></div><div class="r"><span class="grav"><i></i>Gravando</span></div></div><div class="casca"><div class="lat">${$("#janela .lat").innerHTML}</div><div class="miolo"><div class="topo2">${$("#janela .topo2").innerHTML}</div><div class="qua"><div class="nums"><div>Meta do mês<b class="mt">R$ 71.200</b><div class="br"><i></i></div></div><div>Ligações hoje<b class="lh">38</b>27 atendidas</div><div>Esperando resposta<b>4</b>a mais antiga há 12 min</div><div>Retornos de hoje<b>6</b>próximo às 10:00</div></div>
+<div class="trilho">${[["Novo","#1890FF",[["Bianca Moura","Guarda-roupa","R$ 9.200","há 12 min"],["Obra Jardim Sul","Três cozinhas","R$ 54.000","há 1 h"],["Rafael Dias","Painel de TV","R$ 4.100","ontem"]]],["Em contato","#B8903F",[["Paulo Ribas","Sala","R$ 11.300","há 1 h"],["Transportes Lima","Escritório","R$ 22.000","ontem"]]],["Em negociação","#722ED1",[["Marcos Teixeira","Escritório","R$ 30.900","hoje"],["Clínica Vida Nova","Recepção","R$ 26.500","hoje"]]],["Ganho","#15803D",[["Sandra Melo","Sala","R$ 12.700","ontem"],["Padaria Aurora","Balcão","R$ 16.800","segunda"]]]].map(([n,c,l])=>`<div class="coluna" style="--c:${c}"><b>${n}<small>${l.length}</small></b>${l.map(([a,b,v,h])=>`<div class="ca"><b>${a}</b><small>${b}</small><span>${v}<em>${h}</em></span></div>`).join("")}</div>`).join("")}</div></div></div></div></div>`;
+$$("[data-id]",viva).forEach(e=>e.removeAttribute("data-id"));$$(".lat-i",viva).forEach((e,i)=>e.classList.toggle("on",i===0));
+const tv=$(".tela",viva),cart=document.createElement("div"),cols=$$(".coluna",viva),et=$$("#etapas button"),bv=$(".barra",viva);cart.className="ca dela";cart.innerHTML=RENATA;
+const cabeViva=()=>{const w=viva.clientWidth,c=innerWidth<=900,r=Math.max(1100,w);tv.style.width=c?"":r+"px";tv.style.zoom=c?"":w/r};new ResizeObserver(cabeViva).observe(viva);cabeViva();
+const SALTA=['<div class="salta avs"><img src="marca/renata-foto.webp" alt=""><span><b>Cliente novo do anúncio</b><small>Renata Azevedo, cozinha planejada</small></span></div>',
+ '<div class="salta papo"><div class="pt"><img src="marca/renata-foto.webp" alt=""><span><b>Renata Azevedo</b><small>online</small></span></div><div class="ms"><p style="--d:.3s">Oi! Queria um orçamento de cozinha.</p><p class="eu3" style="--d:1s">Oi, Renata! Já preparei um para você.</p><p style="--d:1.900s">Pode me ligar por vídeo?</p></div></div>',
+ '<div class="salta lig"><div class="vd"><img class="cli" src="marca/renata.webp" alt=""><div class="vd-t"><div><b>Renata Azevedo</b><span class="h"><span class="rel">00:00</span></span></div></div><div class="vd-p"><img src="marca/julia.webp" alt=""></div><div class="vd-b"></div></div></div>',
+ '<div class="salta avs"><span class="ok2">✓</span><span><b>Venda fechada: R$ 18.400</b><small>Gravação e resumo salvos na ficha</small></span></div>'];
+let cenaN=-1,tC,tR,segundos=0;
+function etapa(n,solta){clearTimeout(tC);clearInterval(tR);const z=parseFloat(tv.style.zoom)||1,antes=cart.isConnected&&cart.getBoundingClientRect();cenaN=n;
+ et.forEach((b,i)=>{b.setAttribute("aria-pressed",i===n);b.className=i<n?"foi":"";if(i===n){void b.offsetWidth;b.className=calmo||solta?"foi":"corre"}});
+ $(".trilho",viva).style.setProperty("--col",n);cols[n].children[0].after(cart);cart.classList.toggle("ganhou",n===3);cols.forEach(c=>$("small",c).textContent=c.children.length-1);
+ if(!calmo){if(antes&&n){const d=cart.getBoundingClientRect();cart.animate([{translate:`${(antes.left-d.left)/z}px ${(antes.top-d.top)/z}px`,rotate:"0deg"},{rotate:"3deg",offset:.5},{translate:"0 0",rotate:"0deg"}],{duration:800,easing:"cubic-bezier(.4,0,.1,1)"})}else cart.animate([{opacity:0,translate:"0 -26px"},{opacity:1,translate:"0 0"}],{duration:600,easing:"ease-out"})}
+ $(".salta",viva)?.remove();tv.insertAdjacentHTML("beforeend",SALTA[n]);bv.hidden=n!==2;$(".mt",viva).textContent=n===3?"R$ 89.600":"R$ 71.200";$(".nums .br i",viva).style.width=n===3?"90%":"71%";$(".lh",viva).textContent=n>1?39:38;
+ if(n===2){$(".lig .vd-b",viva).innerHTML=`<div>${["cam","mic","fim"].map(k=>`<button type="button" tabindex="-1" class="${k}">${BOT[k]}</button>`).join("")}</div>`;segundos=0;tR=setInterval(()=>{segundos++;$$(".rel",viva).forEach(e=>e.textContent="00:"+String(segundos).padStart(2,"0"))},1000);tocar()}
+ if(!calmo)tC=setTimeout(()=>etapa((n+1)%4),solta?9000:4600)}
+const svgB=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,BOT={cam:svgB('<rect x="2.500" y="6" width="13" height="12" rx="2"/><path d="m15.500 10.500 6-3.500v10l-6-3.500"/>'),mic:svgB('<rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/>'),fim:svgB('<path d="M3 14.500c0-1.600 4-4.500 9-4.500s9 2.900 9 4.500v2h-5v-2.700a14 14 0 0 0-8 0v2.700H3z"/>')};
+$(".desl",viva).innerHTML=BOT.fim;$(".desl svg",viva).style.transform="none";$(".desl svg",viva).style.fill="none";
+et.forEach((b,i)=>b.onclick=()=>etapa(i,true));
+// para fora da tela nao precisa rodar
+new IntersectionObserver(([e])=>{if(e.isIntersecting)etapa(Math.max(0,cenaN));else{clearTimeout(tC);clearInterval(tR)}},{threshold:.05}).observe(viva);
+
 /* ---- cada cena so roda enquanto aparece ---- */
 const quando=(el,entra,sai,t=.45)=>new IntersectionObserver(([e])=>e.isIntersecting?entra():sai?.(),{threshold:t}).observe(el);
 let estreou=false;quando($("#janela"),()=>{if(!estreou&&!demo.modo())demo.liga("whats");estreou=true},null,.5);
-$$(".painel").forEach(p=>quando(p,()=>p.classList.add("visto")));
-const tq=$("#toque");$("button",tq).onclick=()=>{const on=tq.classList.toggle("fala");girando=on&&!calmo?1.5:0;if(girando&&!quadro)gira();$("svg",tq).innerHTML=on?'<path d="M4 2h4v16H4zM12 2h4v16h-4z"/>':'<path d="M5 2l13 8-13 8z"/>'};
+$$(".painel").forEach(p=>quando(p,()=>p.classList.add("visto"),null,.3));
+$$(".passo,#solto").forEach(p=>quando(p,()=>p.classList.add("visto"),null,.4));
+// os dois celulares usam a mesma demonstracao, no desenho do aplicativo
+let pronto=false;new IntersectionObserver(([e],o)=>{if(!e.isIntersecting||pronto)return;pronto=true;o.disconnect();demoCRM($("#ap1"),[],{calmo,cel:true}).liga("video");demoCRM($("#ap2"),[],{calmo,cel:true}).liga("texto")},{rootMargin:"600px"}).observe($("#app"));
+let tf;const tq=$("#toque");$("button",tq).onclick=()=>{const on=tq.classList.toggle("fala");girando=on&&!calmo?1.5:0;if(girando&&!quadro)gira();clearInterval(tf);const ps=$$("#fala2 p");let k=0;const ilumina=()=>ps.forEach((p,i)=>p.classList.toggle("ag2",on&&i===k%4));ilumina();if(on)tf=setInterval(()=>{k++;ilumina()},2200);$("svg",tq).innerHTML=on?'<path d="M4 2h4v16H4zM12 2h4v16h-4z"/>':'<path d="M5 2l13 8-13 8z"/>'};
 // discador
-const lista=[["Marcos Teixeira","Não atendeu. Tenta de novo às 15h"],["Clínica Vida Nova","Caixa postal. Próximo"],["Paulo Ribas","Atendeu. Júlia na linha"],["Sandra Melo",""]],disca=$("#disca");let td=[];const disco=$("#disco"),giraDisco=g=>{disco.classList.remove("volta");disco.style.setProperty("--r",g+"deg");td.push(setTimeout(()=>{disco.classList.add("volta");disco.style.setProperty("--r","0deg")},620))};
-const zera=()=>{td.forEach(clearTimeout);td=[];disca.innerHTML=lista.map(([n])=>`<li><b>${n}</b><span>Na fila</span></li>`).join("")};zera();
-function roda(){zera();const li=[...disca.children];if(calmo){lista.forEach(([,r],i)=>{if(r)$("span",li[i]).textContent=r});li[2].className="atendeu";return}
- for(let i=0;i<3;i++){td.push(setTimeout(()=>{li[i].className="ligando";giraDisco([150,240,190][i]);$("span",li[i]).textContent="Ligando…"},500+i*2000));td.push(setTimeout(()=>{li[i].className=i===2?"atendeu":"";$("span",li[i]).textContent=lista[i][1]},1900+i*2000))}}
-let rodou=false;quando($(".p2"),()=>{if(!rodou){rodou=true;roda()}});
+const lista=[["Marcos Teixeira","Maringá, escritório","Tenta de novo às 15h"],["Clínica Vida Nova","Londrina, recepção","Caixa postal"],["Paulo Ribas","Cambé, sala","Júlia na linha"],["Sandra Melo","Londrina, cozinha",""],["Obra Jardim Sul","Ibiporã, três cozinhas",""]],disca=$("#disca"),pe=n=>n.split(" ").slice(0,2).map(x=>x[0]).join(""),soma=(id,v)=>$(id).textContent=v;let td=[];const disco=$("#disco"),giraDisco=g=>{disco.classList.remove("volta");disco.style.setProperty("--r",g+"deg");td.push(setTimeout(()=>{disco.classList.add("volta");disco.style.setProperty("--r","0deg")},620))};
+const zera=()=>{td.forEach(clearTimeout);td=[];soma("#cD",128);soma("#cA",46);soma("#cC",37);disca.innerHTML=lista.map(([n,c])=>`<li><span class="av">${pe(n)}</span><b>${n}<small>${c}</small></b><span>Na fila</span></li>`).join("")};zera();
+function roda(){zera();const li=[...disca.children];if(calmo){lista.forEach(([,,r],i)=>{if(r)li[i].lastChild.textContent=r});li[2].className="atendeu";return}
+ for(let i=0;i<3;i++){td.push(setTimeout(()=>{li[i].className="ligando";giraDisco([150,240,190][i]);li[i].lastChild.textContent="Ligando…";soma("#cD",129+i)},500+i*2000));td.push(setTimeout(()=>{li[i].className=i===2?"atendeu":"";li[i].lastChild.textContent=lista[i][2];if(i===1)soma("#cC",38);if(i===2)soma("#cA",47)},1900+i*2000))}}
+let rodou=false;quando($(".p2"),()=>{if(!rodou){rodou=true;roda()}},null,.3);$("#denovo").onclick=roda;
 // gestor
-const equipe=[["Júlia","Em ligação por telefone",134],["Caio","Em ligação por telefone",47],["Bruna","Disponível",0],["Rafael","Em intervalo",0]],time=$("#time"),escuta=$("#escuta");let ouvindo=-1;
-const mm=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
-time.innerHTML=equipe.map(([n,e,s],i)=>`<li><b>${n}</b><small>${e}${s?`, <span>${mm(s)}</span>`:""}</small>${s?`<button type="button" aria-pressed="false" data-i="${i}" aria-label="Ouvir ${n}">Ouvir</button>`:""}</li>`).join("");
-$$("button",time).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ouvindo=ouvindo===i?-1:i;$$("button",time).forEach(x=>{const on=+x.dataset.i===ouvindo;x.setAttribute("aria-pressed",on);x.textContent=on?"Parar":"Ouvir"});
- escuta.className="escuta"+(ouvindo<0?"":" fala");escuta.innerHTML=ouvindo<0?"<span>Escolha uma ligação para ouvir.</span>":`<div class="voz" aria-hidden="true">${barras(22)}</div><span>Ouvindo ${equipe[i][0]}. O cliente não percebe.</span>`});
-let tg;quando($(".p3"),()=>{clearInterval(tg);tg=setInterval(()=>equipe.forEach((p,i)=>{if(p[2]){p[2]++;$("span",time.children[i]).textContent=mm(p[2])}}),1000)},()=>clearInterval(tg));
+const equipe=[["Júlia","Falando",134,38,"#DCF3E4"],["Caio","Falando",47,31,"#DCF3E4"],["Bruna","Esperando",22,27,"#F7ECD3"],["Rafael","Intervalo",310,19,"#FDF3C7"]],time=$("#time"),escuta=$("#escuta");let ouvindo=-1,modo=0;
+const MOD=[["Só ouvir","Você escuta a ligação. Ninguém te ouve."],["Vendedor","Só o vendedor te ouve. O cliente não."],["Todos","Você entra na conversa com os dois."]];
+function mm(s){return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
+time.innerHTML=equipe.map(([n,e,s,l,f],i)=>`<li><span class="av">${i?n[0]:'<img src="marca/julia-foto.webp" alt="">'}</span><b>${n}</b><span class="pil2" style="--f:${f}">${e}<span>${mm(s)}</span></span><span class="lg">${l}<small>ligações</small></span>${i<2?`<button type="button" aria-pressed="false" data-i="${i}" aria-label="Ouvir ${n}">Ouvir</button>`:'<span class="vz"></span>'}</li>`).join("");
+function mostra(){$$("button",time).forEach(x=>{const on=+x.dataset.i===ouvindo;x.setAttribute("aria-pressed",on);x.textContent=on?"Sair":"Ouvir"});escuta.className="escuta"+(ouvindo<0?"":" fala");if(ouvindo<0)return escuta.innerHTML="<span>Clique em Ouvir para acompanhar uma ligação.</span>";
+ escuta.innerHTML=`<div class="ln"><span>Modo Spy em <b>${equipe[ouvindo][0]}</b></span><div class="voz" aria-hidden="true">${barras(26)}</div></div><div class="ln"><div class="mds" role="group" aria-label="Com quem falar">${MOD.map(([n],i)=>`<button type="button" aria-pressed="${i===modo}">${n}</button>`).join("")}</div></div><small>${MOD[modo][1]}</small>`;
+ $$(".mds button",escuta).forEach((b,i)=>b.onclick=()=>{modo=i;mostra();$$(".mds button",escuta)[i].focus({preventScroll:true})})}
+$$("button",time).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ouvindo=ouvindo===i?-1:i;modo=0;mostra()});
+let tg;quando($(".p3"),()=>{clearInterval(tg);tg=setInterval(()=>equipe.forEach((p,i)=>{p[2]++;$(".pil2 span",time.children[i]).textContent=mm(p[2])}),1000)},()=>clearInterval(tg),.3);
 // fila de espera
 const gente=[["Transportes Lima","Pode mandar o contrato","2 dias"],["Renata Azevedo","Pode me ligar para fechar?","5 h"],["Paulo Ribas","Ainda tem disponível?","1 h"],["Bianca Moura","Qual o prazo de entrega?","12 min"]],cx=$("#espera");
-function espera(){cx.innerHTML=`<ul class="fila">${gente.map(([n,m,t])=>`<li><span><b>${n}</b><time>há ${t}</time></span><small>${m}</small><button type="button" aria-label="Responder ${n}">Responder</button></li>`).join("")}</ul>`;cx.style.minHeight="";cx.style.minHeight=cx.offsetHeight+"px";
+function espera(){cx.innerHTML=`<ul class="fila">${gente.map(([n,m,t])=>`<li><span class="av">${pe(n)}</span><span><b>${n}</b><time>há ${t}</time><small>${m}</small></span><button type="button" aria-label="Responder ${n}">Responder</button></li>`).join("")}</ul>`;cx.style.minHeight="";cx.style.minHeight=cx.offsetHeight+"px";
  $$("button",cx).forEach(b=>b.onclick=()=>{const li=b.closest("li"),ul=li.parentNode;li.classList.add("vai");setTimeout(()=>{li.remove();const p=$("button",ul);if(p)p.focus({preventScroll:true});else{ul.outerHTML='<div class="vazio">Ninguém esperando.<button type="button" class="botao">Ver de novo</button></div>';$("button",cx).onclick=espera}},calmo?0:250)})}
 espera();
-const sino=$("#sino");quando($(".p4"),()=>{if(!calmo)sino.classList.add("balanca")},()=>sino.classList.remove("balanca"),.5);
+const sino=$("#sino");quando($(".p4"),()=>{if(!calmo)sino.classList.add("balanca")},()=>sino.classList.remove("balanca"),.4);
 </script>
 </body>
 </html>
