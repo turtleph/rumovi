@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rumovi: o CRM para equipes que vendem ligando</title>
-<meta name="claude:search" content="Site de apresentação do Rumovi, um CRM para equipes que vendem por ligação. Mostra uma demonstração de chamada por WhatsApp, vídeo e telefone dentro da ficha do cliente, o discador, o resumo da ligação e a visão do gestor. Um telefone dourado em 3D tem um fio verde que desce a página ligando as seções.">
+<meta name="claude:search" content="Site de apresentação do Rumovi, um CRM para equipes que vendem por ligação. Mostra uma réplica clicável das telas do CRM: ficha do cliente, ligação pelo WhatsApp, chamada de vídeo com duas pessoas, telefone e página de mensagens, além de o discador, o resumo da ligação e a visão do gestor. Um telefone dourado em 3D tem um fio verde que desce a página ligando as seções.">
 <meta name="description" content="O Rumovi é o CRM com WhatsApp, chamada de vídeo e telefone dentro da ficha do cliente. Ligue, converse e venda na mesma tela.">
 <link rel="canonical" href="https://rumovi.com/">
 <meta property="og:title" content="Rumovi"><meta property="og:description" content="Ligue, converse e venda na mesma tela."><meta property="og:image" content="https://rumovi.com/marca/compartilhar.png"><meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="marca/telefone.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--tinta:#0A2219;--noite:#071A14;--esm:#12694C;--folha:#2FA37A;--ouro:#E1B650;--ouro-txt:#7A5716;--suave:#4A5D54;--bruma:#EEF3F0;--linha:#CFDAD4;--verm:#B3352B;--fio:14px;--cx:50%}
 *{box-sizing:border-box;margin:0}
@@ -53,45 +53,10 @@ h1{font-size:clamp(3.2rem,7.1vw,7rem);line-height:.92;letter-spacing:-.052em;max
 .demo{position:relative;padding:clamp(70px,9vw,130px) 0 clamp(90px,11vw,160px)}
 .demo h2{max-width:11em;position:relative}
 .demo .sub{color:var(--suave);font-size:1.2rem;margin-top:20px;max-width:38ch;position:relative}
-.janela{position:relative;margin-top:56px;background:#fff;border-radius:20px;display:grid;grid-template-columns:.82fr 1.18fr;min-height:580px;overflow:hidden;border:1px solid var(--linha)}
-.ficha{padding:30px 32px;border-right:1px solid var(--linha);display:flex;flex-direction:column}
-.quem{display:flex;gap:16px;align-items:center}
-.inicial{width:58px;height:58px;border-radius:50%;background:var(--ouro);display:grid;place-items:center;font-weight:600;font-size:1.3rem;flex:none}
-.quem b{font-weight:600;font-size:1.35rem;letter-spacing:-.02em;display:block;line-height:1.2}
-.quem span,.hist small{color:var(--suave);font-size:.98rem}
-.dados{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:26px 0}
-.dados dt{color:var(--suave);font-size:.95rem}.dados dd{margin:0;font-weight:500}
-.hist{border-top:1px solid var(--linha);padding-top:20px;flex:1}
-.hist h3{font-size:1.05rem;letter-spacing:-.01em;font-weight:600;margin-bottom:8px}
-.hist li{padding:11px 0;border-bottom:1px solid #E6ECE9;line-height:1.35}
-.hist li small{display:block}
-.hist li.novo{animation:acende 1.8s both}
-@keyframes acende{from{background:#F6E3AE}}
-.cena{display:flex;flex-direction:column;background:#F7F9F8;min-width:0}
-.modos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:14px}
-.modos button{background:none;border:0;border-radius:10px;padding:12px 6px;font-weight:500;transition:background .2s}
-.modos button:hover{background:#E4ECE8}
-.modos button[aria-pressed=true]{background:var(--tinta);color:#fff}
-.palco{flex:1;margin:0 14px 14px;border-radius:14px;background:var(--noite);color:#fff;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px 24px;overflow:hidden;text-align:center;min-height:430px}
-.palco .inicial{width:104px;height:104px;font-size:2.3rem;color:var(--tinta);position:relative}
-.palco.chamando .inicial::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--ouro);animation:onda 1.3s ease-out infinite}
-@keyframes onda{to{scale:1.8;opacity:0}}
-.palco b{font-weight:500;font-size:1.7rem;letter-spacing:-.02em;margin-top:10px}
-.palco .est{color:#BCD0C6;font-variant-numeric:tabular-nums}
 .voz{display:flex;align-items:center;gap:4px;height:54px}
 .voz i{width:4px;height:100%;border-radius:4px;background:currentColor;transform:scaleY(.08);transition:transform .3s}
 .fala .voz i{animation:voz var(--t) ease-in-out infinite alternate}
 @keyframes voz{from{transform:scaleY(.1)}to{transform:scaleY(var(--a))}}
-.palco .voz{color:var(--ouro)}
-.acao{border:0;border-radius:999px;padding:13px 26px;font-weight:600;background:var(--verm);color:#fff;margin-top:12px}
-.acao:hover{filter:brightness(1.12)}
-.acao.de-novo{background:var(--ouro);color:var(--tinta)}
-.palco.video{background:linear-gradient(160deg,#1D7C5B,#0B3A2A 60%,#071A14)}
-.mini{position:absolute;right:18px;top:18px;width:112px;aspect-ratio:3/4;border-radius:10px;background:var(--ouro);color:var(--tinta);display:grid;place-content:center;font-weight:500;font-size:.95rem}
-.palco.texto{background:#E3ECE7;color:var(--tinta);align-items:stretch;justify-content:flex-end;text-align:left}
-.msg{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 18px;max-width:82%;width:fit-content;animation:chega .25s both}
-.msg.nos{background:var(--esm);color:#fff;align-self:flex-end;border-radius:16px 16px 4px 16px}
-@keyframes chega{from{opacity:0;translate:0 10px}}
 
 /* paineis que empilham; o fio passa no mesmo x em todos, por isso nunca quebra */
 .pilha{position:relative}
@@ -179,12 +144,7 @@ footer .faixa{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-bet
  .abre{padding:22px 0 0;display:block}
  .abre p{margin:22px 0 26px}
  .fone{position:relative;right:auto;display:block;width:min(88vw,430px);margin:26px 0 0 auto}
- .janela{grid-template-columns:1fr;margin-top:40px}
  .demo .sub{max-width:13.5em}.demo h2{max-width:6.2em}
- .ficha{border-right:0;border-bottom:1px solid var(--linha);padding:22px}
- .hist li:nth-child(n+3){display:none}
- .modos{gap:2px;padding:8px}.modos button{font-size:.95rem;padding:11px 2px}
- .palco{margin:0 8px 8px;min-height:390px}
  .painel{position:relative;min-height:0;margin-top:-28px;padding:64px 0 96px;border-radius:26px 26px 0 0}
  .painel:first-child{margin-top:0}
  .peca{left:auto;height:auto;translate:none;margin:30px 0 0}.rolo,.disco{width:230px}.head{width:210px}.sino{width:170px}
@@ -197,6 +157,7 @@ footer .faixa{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-bet
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="crm.css">
 </head>
 <body>
 <header class="topo" id="topo">
@@ -213,18 +174,9 @@ footer .faixa{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-bet
  <svg class="tubo" id="fioDemo" aria-hidden="true"></svg>
  <div class="faixa">
   <h2>Escolha como falar com o cliente</h2>
-  <p class="sub">Toque em uma opção. A ficha fica aberta ao lado durante toda a conversa.</p>
-  <div class="janela" id="janela">
-   <div class="ficha">
-    <div class="quem"><span class="inicial" aria-hidden="true">RA</span><div><b>Renata Azevedo</b><span>Cozinha planejada</span></div></div>
-    <dl class="dados"><div><dt>Etapa</dt><dd>Orçamento enviado</dd></div><div><dt>Valor</dt><dd>R$ 18.400</dd></div><div><dt>Quem atende</dt><dd>Júlia</dd></div><div><dt>Retorno</dt><dd>Hoje, 10h</dd></div></dl>
-    <div class="hist"><h3>Histórico</h3><ul id="hist"><li>Pediu o valor com tampo de granito<small>Ontem, 16h20</small></li><li>Orçamento enviado<small>Segunda, 11h05</small></li><li>Primeira mensagem<small>Segunda, 8h12</small></li></ul></div>
-   </div>
-   <div class="cena">
-    <div class="modos" id="modos" role="group" aria-label="Como falar com a cliente"><button type="button" data-m="whats">WhatsApp</button><button type="button" data-m="video">Vídeo</button><button type="button" data-m="fone">Telefone</button><button type="button" data-m="texto">Mensagem</button></div>
-    <div class="palco" id="palco"></div>
-   </div>
-  </div>
+  <p class="sub">Esta é a tela do Rumovi. Ligue, desligue, mande mensagem: aqui você pode mexer à vontade.</p>
+  <div class="modos" id="modos" role="group" aria-label="Como falar com a cliente"><button type="button" data-m="whats">WhatsApp</button><button type="button" data-m="video">Vídeo</button><button type="button" data-m="fone">Telefone</button><button type="button" data-m="texto">Mensagem</button></div>
+  <div class="janela" id="janela"></div>
  </div>
 </section>
 
@@ -270,6 +222,7 @@ footer .faixa{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-bet
 </div></section>
 </main>
 <footer><div class="faixa"><span>Rumovi. Os clientes, vendedores e valores desta página são inventados.</span><a href="privacidade.html">Privacidade</a></div></footer>
+<script src="crm.js"></script>
 <script>
 const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)],calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
 // Barras de voz: alturas fixas por indice, para nao mudar a cada carregamento
@@ -302,31 +255,12 @@ const pecas=$$(".peca");let marcado=false;const sobe=()=>{marcado=false;if(inner
 addEventListener("scroll",()=>{if(!marcado){marcado=true;requestAnimationFrame(sobe)}},{passive:true});
 let giro=0,girando=0,quadro=0;const rolo=$("#rolo"),gira=()=>{giro+=girando;rolo.style.setProperty("--r",giro+"deg");quadro=girando?requestAnimationFrame(gira):0};
 
-/* ---- demonstracao ---- */
-const palco=$("#palco"),hist=$("#hist");let relogio=[],modo;
-const limpa=()=>{relogio.forEach(clearTimeout);relogio.forEach(clearInterval);relogio=[]},depois=(f,t)=>relogio.push(setTimeout(f,t));
-const nomes={whats:["Ligação pelo WhatsApp","Chamando pelo WhatsApp"],video:["Chamada de vídeo","Chamando por vídeo"],fone:["Ligação por telefone","Discando (43) 90000-0000"]};
-function anota(t,s){const li=document.createElement("li");li.className="novo";li.innerHTML=`${t}<small>${s}</small>`;hist.prepend(li);while(hist.children.length>4)hist.lastChild.remove()}
-function liga(m){
- limpa();modo=m;$$("#modos button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
- if(m==="texto")return conversa();
- palco.className="palco chamando"+(m==="video"?" video":"");
- palco.innerHTML=`<span class="inicial" aria-hidden="true">RA</span><b>Renata Azevedo</b><span class="est" aria-live="polite">${nomes[m][1]}…</span><div class="voz" aria-hidden="true">${barras(26)}</div><button class="acao" type="button">Desligar</button>`;
- let s=0;const est=$(".est",palco),tempo=()=>`0:${String(s).padStart(2,"0")}`;
- $(".acao",palco).onclick=()=>{limpa();const falou=s>0;anota(nomes[m][0],falou?`Agora, ${tempo()}, gravada`:"Agora, não completada");palco.classList.remove("fala","chamando");$(".mini",palco)?.remove();est.textContent=falou?"Ligação salva na ficha":"Ligação cancelada";const b=$(".acao",palco);b.textContent="Ligar de novo";b.classList.add("de-novo");b.onclick=()=>liga(m)};
- depois(()=>{palco.classList.replace("chamando","fala");s=1;est.removeAttribute("aria-live");est.textContent=`Em ligação, ${tempo()}`;if(m==="video")palco.insertAdjacentHTML("beforeend",'<span class="mini">Você</span>');relogio.push(setInterval(()=>{if(s<59)s++;est.textContent=`Em ligação, ${tempo()}`},1000))},1900);
-}
-function conversa(){
- palco.className="palco texto";palco.innerHTML="";
- [["Conseguiu ver o valor com granito?",0],["Consegui, Renata! Ficou em R$ 18.400.",1],["Perfeito. Pode me ligar para fechar?",0]].forEach(([t,n],i)=>depois(()=>{palco.insertAdjacentHTML("beforeend",`<p class="msg${n?" nos":""}">${t}</p>`);
-  if(i===2)depois(()=>{palco.insertAdjacentHTML("beforeend",'<button class="acao de-novo" type="button">Ligar agora</button>');$(".acao",palco).onclick=()=>liga("whats")},600)},calmo?0:300+i*1100));
-}
-$$("#modos button").forEach(b=>b.onclick=()=>liga(b.dataset.m));
-palco.innerHTML='<span class="inicial" aria-hidden="true">RA</span><b>Renata Azevedo</b><span class="est">Pronta para ligar</span>';
+/* ---- demonstracao (crm.js) ---- */
+const demo=demoCRM($("#janela"),$$("#modos button"),{calmo});
 
 /* ---- cada cena so roda enquanto aparece ---- */
 const quando=(el,entra,sai,t=.45)=>new IntersectionObserver(([e])=>e.isIntersecting?entra():sai?.(),{threshold:t}).observe(el);
-let estreou=false;quando($("#janela"),()=>{if(!estreou&&!modo){estreou=true;liga("whats")}},null,.5);
+let estreou=false;quando($("#janela"),()=>{if(!estreou&&!demo.modo())demo.liga("whats");estreou=true},null,.5);
 $$(".painel").forEach(p=>quando(p,()=>p.classList.add("visto")));
 const tq=$("#toque");$("button",tq).onclick=()=>{const on=tq.classList.toggle("fala");girando=on&&!calmo?1.5:0;if(girando&&!quadro)gira();$("svg",tq).innerHTML=on?'<path d="M4 2h4v16H4zM12 2h4v16h-4z"/>':'<path d="M5 2l13 8-13 8z"/>'};
 // discador
