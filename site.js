@@ -74,7 +74,9 @@ function mostra(){$$("button",time).forEach(x=>{const on=+x.dataset.i===ouvindo;
  $$(".mds button",escuta).forEach((b,i)=>b.onclick=()=>{modo=i;mostra();$$(".mds button",escuta)[i].focus({preventScroll:true})})}
 $$("button",time).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ouvindo=ouvindo===i?-1:i;modo=0;mostra()});
 let tg;quando($("#time"),()=>{clearInterval(tg);tg=setInterval(()=>equipe.forEach((p,i)=>{p[2]++;$(".pil2 span",time.children[i]).textContent=mm(p[2])}),1000)},()=>clearInterval(tg),.3);
-}
+
+ // na pagina de gestao o painel ja abre com uma ligacao em andamento
+ if($(".equipe2"))$("#time button").click()}
 if($("#espera")){// fila de espera
 const gente=[["Transportes Lima","Pode mandar o contrato","2 dias"],["Renata Azevedo","Pode me ligar para fechar?","5 h"],["Paulo Ribas","Ainda tem disponível?","1 h"],["Bianca Moura","Qual o prazo de entrega?","12 min"]],cx=$("#espera");
 function espera(){cx.innerHTML=`<ul class="fila">${gente.map(([n,m,t])=>`<li><span class="av">${pe(n)}</span><span><b>${n}</b><time>há ${t}</time><small>${m}</small></span><button type="button" aria-label="Responder ${n}">Responder</button></li>`).join("")}</ul>`;cx.style.minHeight="";cx.style.minHeight=cx.offsetHeight+"px";
