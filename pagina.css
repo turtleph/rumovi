@@ -250,6 +250,7 @@ summary::after{content:"";width:14px;height:14px;flex:none;align-self:center;bac
 .p1{background:radial-gradient(120% 60% at 90% 0,#16684C,transparent),var(--mata);color:#fff;box-shadow:0 0 0 1px var(--mata),0 50px 70px -40px rgba(6,35,26,.8)}.p1>p,.p1 .valor small,.p1 .conta2{color:#C4D9CF}.p1 .herda{color:#fff}.p1 .ic{stroke:var(--ouro)}.p1 .botao{background:var(--ouro);color:var(--tinta)}.p1 .botao:hover{background:#F4D07A}
 .p2{background:linear-gradient(200deg,#FBF1D6,#fff 46%);box-shadow:0 0 0 1px #E2CB92,0 30px 50px -42px rgba(6,35,26,.6)}
 .plano .garante{display:flex;gap:10px;min-height:0;margin-top:auto;padding-top:22px;font-size:1rem;font-weight:600}.p1 .garante{color:#fff}
+.aparte{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 0}.aparte div{padding:4px 28px;border-left:3px solid #BFD6CB}.aparte dt{font-weight:650;font-size:1.1rem}.aparte dd{margin:5px 0 0;color:var(--cinza);line-height:1.42}
 .rodape2{max-width:70ch;margin:32px auto 0;text-align:center;color:var(--cinza);font-size:1rem;text-wrap:balance}
 
 /* como comeca */
@@ -296,7 +297,7 @@ summary::after{content:"";width:14px;height:14px;flex:none;align-self:center;bac
  .tab,.tab tbody,.tab tr,.tab td,.tab th{display:block;width:auto}.tab thead{display:none}.tab tbody tr+tr{border-top:8px solid var(--claro)}.tab th,.tab td{border:0;padding:6px 18px}.tab tbody th{padding-top:16px;font-size:1.1rem}.tab td:last-child{padding:12px 18px;margin-top:8px}
  .inicio{padding-left:56px}.inicio li{padding:18px}.inicio li::before{left:-56px;width:40px;height:40px;border-radius:12px}.inicio::before,.inicio::after{left:19px}
 }
-@media(max-width:900px){.planos{grid-template-columns:minmax(0,1fr)}.p1{order:-1}.plano{padding:26px 22px}.plano>p,.plano .conta2{min-height:0}.plano .botao{margin-top:20px}}
+@media(max-width:900px){.aparte{grid-template-columns:minmax(0,1fr)}.aparte div{padding:2px 18px}.planos{grid-template-columns:minmax(0,1fr)}.p1{order:-1}.plano{padding:26px 22px}.plano>p,.plano .conta2{min-height:0}.plano .botao{margin-top:20px}}
 @media(max-width:560px){.perdas,.pedido .par{grid-template-columns:minmax(0,1fr)}.placar{gap:8px 18px}.placar b{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .sobe{opacity:1;translate:0}.trava p{opacity:1}}
 @media(max-width:380px){.modos.modos button{padding-inline:4px;font-size:.86rem}.troca-modo{padding-inline:8px;font-size:.86rem}.aba{padding:0 7px;gap:4px}}
