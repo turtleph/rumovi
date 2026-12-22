@@ -15,11 +15,6 @@ let marcado=false;const rola=()=>{if(!marcado){marcado=true;requestAnimationFram
 const menu=$(".menu");document.addEventListener("click",e=>{if(menu.open&&!e.target.closest(".menu summary"))menu.open=false});addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;$("summary",menu).focus()}});
 
 if($("#viva")){
-/* ---- palavra que troca: para sozinha depois de duas voltas ---- */
-const pal=$("#palavra"),ps=[...pal.children],largo=i=>pal.style.width=ps[i].offsetWidth+parseFloat(getComputedStyle(pal).fontSize)*.1+"px";let pk=0,voltas=0;
-document.fonts.ready.then(()=>{largo(pk);addEventListener("resize",()=>largo(pk))});
-if(!calmo){const tp=setInterval(()=>{if(document.hidden)return;ps[pk].className="sai";const a=ps[pk];setTimeout(()=>{if(a.className==="sai")a.className=""},450);pk=(pk+1)%4;ps[pk].className="on";largo(pk);if(pk===3&&++voltas===3)clearInterval(tp)},2400)}
-
 /* ---- demonstracao (crm.js), na mesma moldura da venda encenada ---- */
 const demo=demoCRM($("#janela"),$$("#modos button"),{calmo}),modos=$("#modos"),quadro=$("#quadro");
 /* ---- abertura: a mesma moldura do CRM, com a venda andando sozinha ---- */
@@ -49,7 +44,7 @@ new IntersectionObserver(([e])=>{if(e.isIntersecting)etapa(Math.max(0,cenaN));el
 
 
 
-function troca(mexe,como="whats",foco){$("#ver").hidden=mexe;$("#janela").hidden=!mexe;modos.hidden=!mexe;$("#assiste").hidden=mexe;$("#etapas").style.visibility=mexe?"hidden":"";$("#alterna").textContent=mexe?"Assistir":"Mexer na tela";quadro.classList.toggle("mexe",mexe);if(mexe)demo.liga(como);aoRolar.forEach(f=>f());if(foco)$("#alterna").focus({preventScroll:true})}
+function troca(mexe,como="whats",foco){$("#ver").hidden=mexe;$("#janela").hidden=!mexe;modos.hidden=!mexe;$("#assiste").hidden=mexe;$("#etapas").hidden=mexe;$("#alterna").textContent=mexe?"Assistir":"Mexer na tela";quadro.classList.toggle("mexe",mexe);if(mexe)demo.liga(como);aoRolar.forEach(f=>f());if(foco)$("#alterna").focus({preventScroll:true})}
 const vai=c=>{troca(true,c);$("#demo").scrollIntoView({behavior:calmo?"auto":"smooth",block:"start"})};
 $("#mexer").onclick=()=>vai("whats");$("#alterna").onclick=()=>troca($("#janela").hidden);$("#dica").onclick=viva.onclick=()=>troca(true,"whats",true);$$("[data-mexe]").forEach(a=>a.onclick=e=>{e.preventDefault();vai(a.dataset.mexe)});
 // a moldura chega inclinada e endireita conforme a pagina rola
@@ -59,10 +54,13 @@ if(!calmo)aoRolar.push(()=>{const t=$("#demo").getBoundingClientRect().top/inner
 const li=$$("#passos>li"),us=li.map(l=>$(".ui",l)),cenas=$("#cenas"),largo2=matchMedia("(min-width:901px)");let atual=-1;
 const arruma=()=>{us.forEach((u,i)=>{u.classList.remove("visto");largo2.matches?cenas.append(u):li[i].append(u)});atual=-1;if(!largo2.matches)us.forEach(u=>visto(u,.4));rola()};largo2.onchange=arruma;arruma();
 const enche=(ol,itens,f)=>{const r=ol.getBoundingClientRect(),m=innerHeight*.56;ol.style.setProperty("--anda",Math.max(0,Math.min(1,(m-r.top)/r.height)).toFixed(3));let k=0;itens.forEach((l,i)=>{if(l.getBoundingClientRect().top<m)k=i});f(k,r.top<m)};
-aoRolar.push(()=>enche($("#passos"),li,k=>{if(k===atual)return;atual=k;li.forEach((l,i)=>l.classList.toggle("on",i===k));if(largo2.matches)us.forEach((u,i)=>u.classList.toggle("visto",i===k))}),
- ()=>enche($("#inicio"),$$("#inicio li"),(k,ja)=>$$("#inicio li").forEach((l,i)=>l.classList.toggle("on",ja&&i<=k))));
-/* ---- precos: o botao do plano ja preenche o pedido ---- */
-$$("[data-plano]").forEach(a=>a.addEventListener("click",()=>{const f=$("#pedido");f.elements.plano.value=a.dataset.plano;f.oninput()}));
+aoRolar.push(()=>enche($("#passos"),li,k=>{if(k===atual)return;atual=k;li.forEach((l,i)=>l.classList.toggle("on",i===k));if(largo2.matches)us.forEach((u,i)=>u.classList.toggle("visto",i===k))}));
+/* ---- precos: total por numero de usuarios; o botao do plano ja preenche o pedido ---- */
+let nU=1;const reais=n=>n.toLocaleString("pt-BR"),fx=$("#faixaN");$("#conta").hidden=false;
+const soma2=n=>{nU=Math.max(1,Math.min(30,n));fx.value=nU;fx.style.setProperty("--q",(nU-1)/29*100+"%");$("#quantos").innerHTML=`<b>${nU}</b> usuário${nU>1?"s":""}`;$("#menos").disabled=nU===1;$("#mais1").disabled=nU===30;
+ $$(".plano").forEach(p=>{const m=+p.dataset.m,x=+p.dataset.x;$(".valor b",p).textContent=reais(m+x*(nU-1));$(".conta2",p).innerHTML=nU>1?`R$&nbsp;${m} com 1 usuário, mais ${nU-1}&nbsp;×&nbsp;R$&nbsp;${x}`:`Inclui 1 usuário. Cada um a mais, R$&nbsp;${x}.`})};
+fx.oninput=()=>soma2(+fx.value);$("#menos").onclick=()=>soma2(nU-1);$("#mais1").onclick=()=>soma2(nU+1);soma2(1);
+$$("[data-plano]").forEach(a=>a.addEventListener("click",()=>{const f=$("#pedido");f.elements.plano.value=a.dataset.plano;if(nU>1)f.elements.equipe.selectedIndex=nU<6?1:nU<16?2:3;f.oninput()}));
 // os celulares so sao montados quando estao perto
 [["#ap1","video"],["#ap2","texto"]].forEach(([s,m])=>new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();demoCRM($(s),[],{calmo,cel:true}).liga(m)}},{rootMargin:"600px"}).observe($(s)));
 }
@@ -99,9 +97,9 @@ espera();}
 
 /* ---- demonstracao: monta o texto do e-mail; nada e enviado pela pagina ---- */
 if($("#pedido")){const f=$("#pedido"),PARA="suporte@rumovi.com",AS="Quero uma demonstração do Rumovi",v=n=>f.elements[n].value.trim();
- const texto=()=>`Olá! Quero ver o Rumovi funcionando.\n\nNome: ${v("nome")}\nO que vendemos: ${v("vende")}\nPessoas no atendimento: ${v("equipe")}\nPlano que interessa: ${v("plano")}\nComo atendemos hoje: ${v("hoje")}\nMelhor horário: ${v("hora")}${v("mais")?"\n\n"+v("mais"):""}`;
- const pinta=()=>{$("#texto").textContent=texto();$("#abrir").href=`mailto:${PARA}?subject=${encodeURIComponent(AS)}&body=${encodeURIComponent(texto().replace(/\n/g,"\r\n"))}`};
- f.oninput=pinta;f.onsubmit=e=>e.preventDefault();pinta();$("#abrir").onclick=e=>{if(!f.reportValidity())e.preventDefault()};
- $("#copiar").onclick=async()=>{if(!f.reportValidity())return;const t=`Para: ${PARA}\nAssunto: ${AS}\n\n${texto()}`;let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();ok=document.execCommand("copy");a.remove()}$("#copiou").textContent=ok?"Texto copiado.":"Não deu para copiar. Selecione o texto acima."}}
-
+ const texto=()=>`Olá! Quero ver o Rumovi funcionando.\n\nNome: ${v("nome")}\nO que vendemos: ${v("vende")}\nPessoas no atendimento: ${v("equipe")}\nPlano que interessa: ${v("plano")}${v("mais")?"\n\n"+v("mais"):""}`;
+ const pinta=()=>{const t=texto();$("#texto").textContent=t;$("#abrir").href="https://wa.me/5543988184748?text="+encodeURIComponent(t);$("#email").href=`mailto:${PARA}?subject=${encodeURIComponent(AS)}&body=${encodeURIComponent(t.replace(/\n/g,"\r\n"))}`};
+ f.oninput=pinta;f.onsubmit=e=>e.preventDefault();pinta();$("#abrir").onclick=$("#email").onclick=e=>{if(!f.reportValidity())e.preventDefault()};
+ /* na abertura e no pedido o botao fixo sai da frente: ali ja ha o que clicar */
+ const zv=new Set(),zo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?zv.add(e.target):zv.delete(e.target));$(".falazap").classList.toggle("some",zv.size>0)});[$(".abre"),$("#agendar")].forEach(x=>zo.observe(x))}
 aoRolar.forEach(f=>f());
