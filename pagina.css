@@ -247,6 +247,12 @@ i{font-style:normal}.todas i,.plano h3 i{font-size:.86rem;font-weight:600;font-s
 .plano .herda{min-height:0;margin:0 0 12px;font-weight:600;color:inherit}
 .aparte{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:44px 0 0}.aparte dt{font-weight:650;font-size:1.12rem}.aparte dd{margin:5px 0 0;color:var(--cinza);line-height:1.45}
 
+/* sob medida: faixa larga embaixo dos tres, porque se contrata conversando */
+.medida{display:grid;grid-template-columns:6fr 7fr;gap:clamp(28px,5vw,72px);background:#fff;border-radius:22px;padding:40px 36px;margin-top:26px}
+.medida h3{font-size:1.75rem}.medida h3+p{color:var(--cinza);margin-top:8px;line-height:1.45}.medida .valor{flex-wrap:wrap}.conta3{font-size:.98rem;margin-top:6px}.medida .botao{margin-top:22px}
+.medida .herda{font-weight:600;margin:0 0 14px}.medida ul{display:grid;gap:12px;font-size:1.05rem;line-height:1.36}.medida li{display:flex;gap:10px}.medida .ic{stroke-width:2.6;margin-top:1px;flex:none}.nota{color:var(--cinza);margin-top:20px;line-height:1.45}
+@media(max-width:900px){.medida{grid-template-columns:minmax(0,1fr);padding:28px 22px;border-radius:20px;margin-top:12px}.medida .botao{width:100%}}
+
 /* o que vem no Central */
 .selo-breve{display:inline-block;background:#F7E7BC;color:#5B4210;font-weight:600;border-radius:8px;padding:6px 12px;margin-bottom:18px;font-size:1rem}
 .breve{background:#fff}.disc2{display:grid;grid-template-columns:7fr 6fr;gap:clamp(30px,5vw,70px);align-items:start}
