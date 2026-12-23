@@ -306,6 +306,18 @@ i{font-style:normal}.todas i,.plano h3 i{font-size:.86rem;font-weight:600;font-s
  .planos{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:30px}.plano{margin:0}.q1{order:-1}.plano .pq{min-height:0}.cp{padding:22px 22px 26px}
  .medida{grid-template-columns:minmax(0,1fr);margin-top:14px}.mt,.tem{padding:28px 22px}.mt .botao{width:100%}.c3{min-height:404px}.st{left:18px;right:18px;top:22px;width:auto}.pg{padding:16px 14px 34px;gap:12px}.fm b{font-size:1.05rem}.fm p{height:42px;padding:9px 10px}.nv{right:10px;bottom:16px;width:236px}.tem dl{grid-template-columns:minmax(0,1fr);gap:16px}}
 
+.abas{display:none}
+@media(max-width:900px){.planos,.medida{touch-action:pan-y pinch-zoom}.precos .cabe h2 br{display:none}.precos .conta{margin-top:20px;justify-content:space-between}.conta output{min-width:0}
+ .gente{margin-top:4px;padding:0;gap:6px}.gente span:nth-child(n+11){display:none}.gente span[data-n^="+"]{font-size:0;background:var(--ouro)}.gente span[data-n^="+"]::after{content:attr(data-n);font-size:.82rem;line-height:1}
+ .abas:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:26px;background:var(--noite);border-radius:14px;padding:5px}
+ .abas button{border:0;background:none;color:#BFD5CA;font:inherit;font-size:clamp(.8rem,3.7vw,1rem);font-weight:600;line-height:1.25;padding:10px 2px;border-radius:10px;cursor:pointer;white-space:nowrap}.abas b{display:block;color:#fff;font-size:1.12em;font-variant-numeric:tabular-nums}
+ .abas [aria-pressed=true]{background:var(--ouro);color:var(--tinta)}.abas [aria-pressed=true] b{color:var(--tinta)}
+ .precos[data-ver] .planos{margin-top:12px}.precos[data-ver] .plano,.precos[data-ver] .medida{display:none}.precos[data-ver="0"] .q0,.precos[data-ver="1"] .q1,.precos[data-ver="2"] .q2{display:flex}.precos[data-ver="3"] .medida{display:grid;margin-top:12px}.precos[data-ver="3"] .planos{display:none}
+ .plano .cn,.q1 .cn{height:226px}.q1 .cn{height:290px}.c1 img{object-position:50% 12%}.fun{inset:128px 22px 0}
+ .c3{order:-1}.tem{padding-top:24px}.tem dl{gap:14px}.tem dd{margin:2px 0 0 28px}.aparte{grid-template-columns:1fr 1fr;gap:24px 18px;margin-top:34px}.aparte dt{font-size:1.05rem}.aparte dd{font-size:.97rem}}
+
+@media(min-width:600px) and (max-width:900px){.q1 .cn{height:440px}.c1 img{object-position:50% 22%}.gente{max-width:480px}}
+
 /* o que vem no Central */
 .selo-breve{display:inline-block;background:#F7E7BC;color:#5B4210;font-weight:600;border-radius:8px;padding:6px 12px;margin-bottom:18px;font-size:1rem}
 .breve{background:#fff}.disc2{display:grid;grid-template-columns:7fr 6fr;gap:clamp(30px,5vw,70px);align-items:start}
